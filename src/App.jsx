@@ -79,8 +79,8 @@ function App() {
       company: "Thoughtsketch",
       position: "Flutter Developer Intern",
       location: "Pune",
-      period: "Jan 2025 - Jun 2025",
-      duration: "6 months",
+      period: "Jan 2025 - dec 2025",
+      duration: "1 Year",
       type: "Internship",
       achievements: [
         "Developed 5+ cross-platform mobile applications using Flutter and Dart with 99.9% crash-free rate",
@@ -91,24 +91,6 @@ function App() {
         "Mentored 2 junior developers in Flutter best practices and code review processes"
       ],
       technologies: ["Flutter", "Dart", "REST API", "Provider", "Git", "Postman"]
-    },
-    {
-      id: 2,
-      company: "Yugant Industries",
-      position: "Flutter Developer Intern",
-      location: "Remote",
-      period: "Jun 2025 - Sep 2025",
-      duration: "3 months",
-      type: "Internship",
-      achievements: [
-        "Designed 15+ responsive mobile UIs with multi-screen navigation using Navigator 2.0 API",
-        "Created 30+ reusable widget libraries ensuring 100% UI consistency across the application",
-        "Implemented deep linking and push notifications using Firebase Cloud Messaging",
-        "Optimized app performance achieving 60fps smooth scrolling and animations",
-        "Integrated local database using SQLite and Hive for offline-first functionality",
-        "Conducted code reviews and maintained 85%+ test coverage using Flutter test framework"
-      ],
-      technologies: ["Flutter", "Dart", "Firebase", "SQLite", "Git", "Jira"]
     }
   ];
 
