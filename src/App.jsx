@@ -553,7 +553,7 @@ function App() {
               </div>
 
               <div className="about-cta">
-                <a href="Resume.pdf" className="download-resume" download>
+                <a href="krishna_bhure_CV.pdf" className="download-resume" download>
                   <span className="download-icon">📄</span>
                   Download Resume
                 </a>
