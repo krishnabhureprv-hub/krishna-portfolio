@@ -1,6 +1,61 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 
+// ─────────────────────────────────────────────────────────
+// DATE / DURATION HELPERS
+//
+// Experience periods and durations are computed from real
+// Date objects instead of being typed in by hand. The current
+// job (endDate: null) always measures against "today", so the
+// duration shown on the site updates itself automatically —
+// no manual edits needed as time passes.
+// ─────────────────────────────────────────────────────────
+
+const formatPeriod = (startDate, endDate) => {
+  const options = { month: 'short', year: 'numeric' };
+  const start = new Date(startDate).toLocaleDateString('en-US', options);
+  const end = endDate
+    ? new Date(endDate).toLocaleDateString('en-US', options)
+    : 'Present';
+  return `${start} - ${end}`;
+};
+
+const calculateDuration = (startDate, endDate) => {
+  const start = new Date(startDate);
+  const end = endDate ? new Date(endDate) : new Date();
+
+  let totalMonths =
+    (end.getFullYear() - start.getFullYear()) * 12 +
+    (end.getMonth() - start.getMonth());
+
+  if (end.getDate() < start.getDate()) {
+    totalMonths -= 1;
+  }
+  totalMonths = Math.max(totalMonths, 1);
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  if (years === 0) {
+    return `${months} Mo${months === 1 ? '' : 's'}`;
+  }
+  if (months === 0) {
+    return `${years} Yr${years === 1 ? '' : 's'}`;
+  }
+  return `${years} Yr${years === 1 ? '' : 's'} ${months} Mo${months === 1 ? '' : 's'}`;
+};
+
+const calculateAge = (birthDate) => {
+  const birth = new Date(birthDate);
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const birthdayPassedThisYear =
+    today.getMonth() > birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() && today.getDate() >= birth.getDate());
+  if (!birthdayPassedThisYear) age -= 1;
+  return age;
+};
+
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -8,7 +63,42 @@ function App() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [loading, setLoading] = useState(true);
   const [cursorVariant, setCursorVariant] = useState('default');
-  
+
+  // Theme: default to the system preference, then remember whatever the
+  // user picks. Light mode keeps the site's original look untouched.
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme) return savedTheme;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = (event) => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+
+    const button = event.currentTarget;
+    const rect = button.getBoundingClientRect();
+
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    document.documentElement.style.setProperty('--theme-x', `${x}px`);
+    document.documentElement.style.setProperty('--theme-y', `${y}px`);
+
+    if (typeof document.startViewTransition === 'function') {
+      document.startViewTransition(() => {
+        setTheme(nextTheme);
+      });
+    } else {
+      setTheme(nextTheme);
+    }
+  };
   // Refs for animations
   const heroRef = useRef(null);
   const aboutRef = useRef(null);
@@ -16,7 +106,7 @@ function App() {
   const experienceRef = useRef(null);
   const projectsRef = useRef(null);
   const contactRef = useRef(null);
-  
+
   // Personal Info
   const personalInfo = {
     name: "Krishna Bhure",
@@ -26,8 +116,8 @@ function App() {
     phone: "+91 9322749473",
     whatsapp: "919322749473", // Without + for WhatsApp API
     email: "krishnabhure.prv@gmail.com",
-    location: "Pune, India",
-    birthYear: 2004,
+    location: "Mumbai, India",
+    birthDate: "2004-09-06",
     nationality: "Indian",
     languages: ["English", "Hindi", "Marathi"]
   };
@@ -35,13 +125,11 @@ function App() {
   // Skills Data - Expanded
   const skills = {
     frontend: [
-      { name: "React.js", level: 90, icon: "⚛️" },
       { name: "Flutter", level: 85, icon: "📱" },
       { name: "HTML5", level: 100, icon: "🌐" },
       { name: "CSS3", level: 100, icon: "🎨" },
       { name: "Tailwind CSS", level: 100, icon: "🌊" },
       { name: "Framer Motion", level: 82, icon: "🎬" },
-      { name: "Redux", level: 85, icon: "🔄" }
     ],
     backend: [
       { name: "AWS Lambda", level: 100, icon: "⚡" },
@@ -72,25 +160,64 @@ function App() {
     ]
   };
 
-  // Experience Data - Expanded
+  // Experience Data
+  //
+  // startDate/endDate drive both the displayed period and the duration —
+  // endDate: null means "still ongoing", so period shows "Present" and
+  // duration is measured against today automatically.
   const experience = [
     {
       id: 1,
       company: "Thoughtsketch",
       position: "Flutter Developer Intern",
       location: "Pune",
-      period: "Jan 2025 - dec 2025",
-      duration: "1 Year",
+      startDate: "2025-01-01",
+      endDate: "2025-06-31",
       type: "Internship",
       achievements: [
-        "Developed 5+ cross-platform mobile applications using Flutter and Dart with 99.9% crash-free rate",
-        "Integrated 20+ RESTful APIs and optimized endpoint testing using Postman, reducing response time by 40%",
-        "Implemented state management using Provider and BLoC patterns for scalable app architecture",
-        "Collaborated with UI/UX team to implement pixel-perfect designs with 98% accuracy",
-        "Reduced app bundle size by 30% through code optimization and tree shaking",
-        "Mentored 2 junior developers in Flutter best practices and code review processes"
+        "Began a professional journey into mobile development by learning Flutter and Dart from the ground up and applying them to real production tasks within the first few weeks",
+        "Built and shipped multiple screens for cross platform mobile applications, focusing on responsive layouts and smooth user interactions",
+        "Learned and applied Provider based state management under guidance from senior developers, building a strong architectural foundation",
+        "Integrated REST APIs and tested endpoints using Postman, gaining hands on exposure to client server communication",
+        "Practiced version control and collaborative development using Git, contributing to a shared codebase alongside the team",
+        "Turned an entry level internship into the launchpad for a fast growing career in Flutter development"
       ],
       technologies: ["Flutter", "Dart", "REST API", "Provider", "Git", "Postman"]
+    },
+    {
+      id: 2,
+      company: "XteerAct",
+      position: "Flutter Developer",
+      location: "Pune",
+      startDate: "2025-07-01",
+      endDate: "2026-06-31",
+      type: "Full Time",
+      achievements: [
+        "Engineered a full scale enterprise resource planning system end to end using Flutter, owning core business modules from design through deployment",
+        "Implemented Riverpod for scalable state management across the application, improving maintainability and reducing unnecessary widget rebuilds",
+        "Designed and built a serverless backend on AWS using Lambda, API Gateway, and DynamoDB to support real time data operations for the ERP system",
+        "Configured secure authentication and role based access control, protecting sensitive business data across user types",
+        "Collaborated directly with stakeholders to translate operational requirements into functional, production ready Flutter modules",
+        "Optimized application performance and stability, ensuring the ERP could reliably support daily business workflows"
+      ],
+      technologies: ["Flutter", "Riverpod", "AWS Lambda", "API Gateway", "DynamoDB", "REST API"]
+    },
+    {
+      id: 3,
+      company: "CareNX Innovations",
+      position: "Flutter Developer Intern & Product Development and Research",
+      location: "Mumbai",
+      startDate: "2026-07-20",
+      endDate: null,
+      type: "Internship",
+      achievements: [
+        "Developing Flutter applications integrated with Firebase services including Firestore, Authentication, and Cloud Storage for real time data management",
+        "Building native platform channel integrations in Flutter to communicate with hardware such as cameras and USB connected medical devices",
+        "Contributing to product research and development by exploring new technical approaches to improve app reliability and user experience",
+        "Collaborating with the product team to design features that bridge Flutter based interfaces with device level hardware capabilities",
+        "Working across the complete mobile development lifecycle, from research and prototyping to implementation and testing"
+      ],
+      technologies: ["Flutter", "Firebase", "Firestore", "Platform Channels", "Dart"]
     }
   ];
 
@@ -279,49 +406,60 @@ function App() {
             <span className="logo-bracket">{'/>'}</span>
           </div>
 
-          {/* Desktop Navigation */}
-          <ul className="nav-links desktop-nav">
-            <li className={activeSection === 'home' ? 'active' : ''}>
-              <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); handleSectionChange('home'); }}>
-                <span className="nav-number"></span> Home
-              </a>
-            </li>
-            <li className={activeSection === 'about' ? 'active' : ''}>
-              <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); handleSectionChange('about'); }}>
-                <span className="nav-number"></span> About
-              </a>
-            </li>
-            <li className={activeSection === 'skills' ? 'active' : ''}>
-              <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); handleSectionChange('skills'); }}>
-                <span className="nav-number"></span> Skills
-              </a>
-            </li>
-            <li className={activeSection === 'experience' ? 'active' : ''}>
-              <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); handleSectionChange('experience'); }}>
-                <span className="nav-number"></span> Experience
-              </a>
-            </li>
-            <li className={activeSection === 'projects' ? 'active' : ''}>
-              <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); handleSectionChange('projects'); }}>
-                <span className="nav-number"></span> Projects
-              </a>
-            </li>
-            <li className={activeSection === 'contact' ? 'active' : ''}>
-              <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); handleSectionChange('contact'); }}>
-                <span className="nav-number"></span> Contact
-              </a>
-            </li>
-          </ul>
+          <div className="nav-right">
+            {/* Desktop Navigation */}
+            <ul className="nav-links desktop-nav">
+              <li className={activeSection === 'home' ? 'active' : ''}>
+                <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); handleSectionChange('home'); }}>
+                  <span className="nav-number"></span> Home
+                </a>
+              </li>
+              <li className={activeSection === 'about' ? 'active' : ''}>
+                <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); handleSectionChange('about'); }}>
+                  <span className="nav-number"></span> About
+                </a>
+              </li>
+              <li className={activeSection === 'skills' ? 'active' : ''}>
+                <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); handleSectionChange('skills'); }}>
+                  <span className="nav-number"></span> Skills
+                </a>
+              </li>
+              <li className={activeSection === 'experience' ? 'active' : ''}>
+                <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); handleSectionChange('experience'); }}>
+                  <span className="nav-number"></span> Experience
+                </a>
+              </li>
+              <li className={activeSection === 'projects' ? 'active' : ''}>
+                <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); handleSectionChange('projects'); }}>
+                  <span className="nav-number"></span> Projects
+                </a>
+              </li>
+              <li className={activeSection === 'contact' ? 'active' : ''}>
+                <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); handleSectionChange('contact'); }}>
+                  <span className="nav-number"></span> Contact
+                </a>
+              </li>
+            </ul>
 
-          {/* Mobile Menu Button */}
-          <button 
-            className={`mobile-menu-btn ${isMenuOpen ? 'active' : ''}`}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+            {/* Theme Toggle - Desktop */}
+            <button
+              className="theme-toggle-desktop"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? '🌞' : '🌙'}
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button 
+              className={`mobile-menu-btn ${isMenuOpen ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </div>
 
         {/* Mobile Dropdown Menu */}
@@ -359,6 +497,9 @@ function App() {
             </li>
           </ul>
           <div className="mobile-menu-footer">
+            <button className="theme-toggle-mobile" onClick={toggleTheme}>
+              {theme === 'dark' ? '🌞 Light Mode' : '🌙 Dark Mode'}
+            </button>
             <p>{personalInfo.email}</p>
           </div>
         </div>
@@ -393,32 +534,32 @@ function App() {
               </h1>
 
               <div className="hero-role">
-                <span className="role-badge">Fullstack Developer</span>
+                <span className="role-badge">Flutter Developer</span>
                 <div className="role-divider"></div>
                 <div className="role-tags">
-                  <span className="role-tag">React</span>
                   <span className="role-tag">Flutter</span>
+                  <span className="role-tag">Firebase</span>
                   <span className="role-tag">AWS</span>
                 </div>
               </div>
-
+              
               <p className="hero-description">
-                Building scalable, high-performance applications with cutting-edge technology. 
-                Specialized in React.js, Flutter, and AWS Serverless architecture.
+                Responsible for developing scalable, high-performance applications across mobile and cloud, 
+                leveraging Flutter, Dart, AWS Serverless, Firebase, and modern architecture.
               </p>
 
               <div className="hero-stats">
                 <div className="hero-stat">
-                  <span className="stat-value">4+</span>
-                  <span className="stat-label">Years Learning</span>
+                  <span className="stat-value">1.8+</span>
+                  <span className="stat-label">Years Experience</span>
                 </div>
                 <div className="hero-stat">
                   <span className="stat-value">10+</span>
-                  <span className="stat-label">Projects</span>
+                  <span className="stat-label">Technologies</span>
                 </div>
                 <div className="hero-stat">
-                  <span className="stat-value">25+</span>
-                  <span className="stat-label">Programming Languages</span>
+                  <span className="stat-value">5+</span>
+                  <span className="stat-label">Cloud & Backend Tools</span>
                 </div>
               </div>
 
@@ -446,7 +587,7 @@ function App() {
                     <span className="dot yellow"></span>
                     <span className="dot green"></span>
                   </div>
-                  <span className="card-title">developer.ts</span>
+                  <span className="card-title">developer.dart</span>
                 </div>
                 <div className="card-content">
                   <pre className="code-block">
@@ -461,20 +602,20 @@ function App() {
                       </span>
                       <span className="code-line indent">
                         <span className="property">role</span>:{" "}
-                        <span className="string">"Fullstack Developer"</span>,
+                        <span className="string">"Flutter Developer"</span>,
                       </span>
                       <span className="code-line indent">
                         <span className="property">skills</span>: [
                       </span>
                       <span className="code-line double-indent">
-                        <span className="string">"React"</span>,{" "}
                         <span className="string">"Flutter"</span>,{" "}
+                        <span className="string">"Firebase"</span>,{" "}
                         <span className="string">"AWS"</span>
                       </span>
                       <span className="code-line indent">],</span>
                       <span className="code-line indent">
                         <span className="property">passion</span>:{" "}
-                        <span className="string">"Building scalable apps"</span>
+                        <span className="string">"Build That Matters"</span>
                       </span>
                       <span className="code-line">{"}"}</span>
                     </code>
@@ -483,9 +624,9 @@ function App() {
               </div>
 
               <div className="floating-elements">
-                <div className="floating-element react">⚛️</div>
-                <div className="floating-element flutter">📱</div>
-                <div className="floating-element aws">☁️</div>
+                <div className="floating-element react">📱</div>
+                <div className="floating-element flutter">☁️</div>
+                <div className="floating-element aws">🔥</div>
               </div>
             </div>
           </div>
@@ -507,19 +648,23 @@ function App() {
             <div className="about-left">
               <div className="about-text-card">
                 <p className="about-paragraph">
-                  I'm a passionate <span className="highlight-text">Fullstack Developer</span> with a strong foundation 
-                  in Flutter and React.js, specializing in AWS Serverless architecture. 
-                  Currently pursuing B.Sc. Computer Science at Fergusson College, Pune.
+                  I don't just build apps — I engineer <span className="highlight-text">experiences that hold up
+                  under real-world pressure</span>. As a Flutter Developer working across the full stack
+                  Flutter, Dart, Firebase, and AWS Serverless. I move fluidly between crafting
+                  interfaces and architecting the systems behind them. Authentication, Firestore, Storage,
+                  Crashlytics, REST APIs, and cloud infrastructure that doesn't buckle at scale.
                 </p>
                 <p className="about-paragraph">
-                  My journey in tech started with a curiosity about how things work, 
-                  which evolved into a deep passion for building scalable, high-performance 
-                  applications. I believe in writing clean, maintainable code and 
-                  continuously learning new technologies.
+                  My edge lies where most Flutter developers setMousePosition: camera pipelines, image processing,
+                  USB and hardware-level integrations, AI/ML-driven analysis baked directly into the app
+                  layer. I navigate BLoC, Riverpod and Feature first architecture with equal ease, and
+                  on AWS, I've built and shipped with Lambda, API Gateway, DynamoDB, Cognito, and Node.js
+                  not as buzzwords, but as tools I've actually broken and rebuilt in production.
                 </p>
                 <p className="about-paragraph">
-                  When I'm not coding, you'll find me exploring new technologies, 
-                  contributing to open source, or mentoring aspiring developers.
+                  I don't chase trends I chase understanding. Every line of code I write is judged by one
+                  question: will this still make sense, still hold up, a year from now? That's the standard
+                  I build to.
                 </p>
               </div>
 
@@ -531,7 +676,7 @@ function App() {
                   </div>
                   <div className="detail-item">
                     <span className="detail-label">Age:</span>
-                    <span className="detail-value">{new Date().getFullYear() - personalInfo.birthYear} years</span>
+                    <span className="detail-value">{calculateAge(personalInfo.birthDate)} years</span>
                   </div>
                   <div className="detail-item">
                     <span className="detail-label">Location:</span>
@@ -704,7 +849,7 @@ function App() {
           </div>
 
           <div className="experience-timeline">
-            {experience.map((exp, index) => (
+            {experience.map((exp) => (
               <div key={exp.id} className="exp-card">
                 <div className="exp-header">
                   <div className="exp-company-info">
@@ -712,8 +857,12 @@ function App() {
                     <span className="exp-position">{exp.position}</span>
                   </div>
                   <div className="exp-meta">
-                    <span className="exp-period">{exp.period}</span>
-                    <span className="exp-duration">{exp.duration}</span>
+                    <span className="exp-period">
+                      {formatPeriod(exp.startDate, exp.endDate)}
+                    </span>
+                    <span className="exp-duration">
+                      {calculateDuration(exp.startDate, exp.endDate)}
+                    </span>
                     <span className="exp-type">{exp.type}</span>
                   </div>
                 </div>
@@ -732,6 +881,7 @@ function App() {
               </div>
             ))}
           </div>
+          
         </section>
 
         {/* Projects Section */}

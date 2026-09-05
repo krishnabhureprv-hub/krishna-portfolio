@@ -70,6 +70,9 @@
   --transition-base: 0.3s ease;
   --transition-slow: 0.5s ease;
   --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Theme transition */
+  --theme-transition: 0.45s ease;
   
   /* Z-index layers */
   --z-negative: -1;
@@ -81,6 +84,60 @@
   --z-popover: 400;
   --z-toast: 500;
   --z-tooltip: 600;
+}
+
+/* ============================================ */
+/* DARK MODE OVERRIDES
+/*
+/* Light mode above is untouched. Dark mode only swaps the
+/* variables that represent surfaces, text, borders, shadows,
+/* and the accent color — since almost every rule in this file
+/* already reads from these variables, the whole site re themes
+/* itself automatically. --primary-dark/medium/light are left
+/* alone on purpose: they're used for intentionally-dark
+/* elements (footer, hero code card) in both themes.
+/* ============================================ */
+:root[data-theme="dark"] {
+  --bg-primary: #0B1220;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1E293B;
+  --bg-card: #16202E;
+
+  --accent-primary: #60A5FA;
+  --accent-secondary: #3B82F6;
+  --accent-tertiary: #93C5FD;
+  --accent-gradient: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%);
+  --accent-glow: rgba(96, 165, 250, 0.35);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-tertiary: #94A3B8;
+  --text-white: #0B1220;
+  --text-light: #64748B;
+
+  --border-light: #1E293B;
+  --border-medium: #334155;
+  --border-dark: #475569;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.7);
+}
+
+:root[data-theme="dark"] .navbar {
+  background: rgba(11, 18, 32, 0.85);
+}
+
+:root[data-theme="dark"] .mobile-menu {
+  background: rgba(17, 24, 39, 0.98);
+}
+
+:root[data-theme="dark"] .grid-overlay {
+  background-image: 
+    linear-gradient(rgba(96, 165, 250, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
 }
 
 /* ============================================ */
@@ -99,6 +156,46 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+/* ============================================ */
+/* SMOOTH THEME TRANSITION
+/* ============================================ */
+
+body,
+.navbar,
+.mobile-menu,
+.theme-toggle-desktop,
+.theme-toggle-mobile,
+.about-section,
+.skills-section,
+.experience-section,
+.projects-section,
+.contact-section,
+.about-text-card,
+.about-details,
+.education-timeline,
+.skill-category,
+.skill-card,
+.exp-card,
+.project-showcase-card,
+.contact-info-panel,
+.contact-method,
+.social-link,
+.role-tag,
+.course-tag,
+.exp-tech-tag,
+.project-tech-tag,
+.feature-item {
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition);
 }
 
 /* ============================================ */
@@ -250,6 +347,13 @@ body {
   background-clip: text;
 }
 
+/* Right side of navbar: nav links + theme toggle + mobile button */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 /* Desktop Navigation - Only visible on desktop */
 .nav-links {
   display: flex;
@@ -292,6 +396,11 @@ body {
   color: var(--primary-dark);
 }
 
+/* Dark mode: selected navigation item stays clearly visible */
+:root[data-theme="dark"] .nav-links li.active a {
+  color: #FFFFFF;
+}
+
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -308,6 +417,47 @@ body {
   width: 100%;
 }
 
+/* Theme Toggle - Desktop */
+.theme-toggle-desktop {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.theme-toggle-desktop:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px) rotate(15deg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Theme Toggle - Mobile (inside mobile dropdown menu) */
+.theme-toggle-mobile {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-secondary);
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  margin-bottom: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.theme-toggle-mobile:hover {
+  border-color: var(--accent-primary);
+}
+
 /* Mobile Menu Button - Hidden on desktop */
 .mobile-menu-btn {
   display: none;
@@ -318,6 +468,18 @@ body {
   cursor: pointer;
   padding: 0.5rem;
   z-index: var(--z-modal);
+}
+
+/* ============================================ */
+/* DARK MODE VISIBILITY FIXES */
+/* ============================================ */
+
+:root[data-theme="dark"] .mobile-menu-btn span {
+  background: #ffffff;
+}
+
+:root[data-theme="dark"] .loader-text {
+  color: #ffffff;
 }
 
 .mobile-menu-btn span {
@@ -351,6 +513,11 @@ body {
 @media screen and (max-width: 768px) {
   /* Hide desktop nav on mobile */
   .nav-links {
+    display: none !important;
+  }
+
+  /* Hide desktop theme toggle on mobile - the mobile menu has its own */
+  .theme-toggle-desktop {
     display: none !important;
   }
   
@@ -475,6 +642,10 @@ body {
     color: var(--text-tertiary);
     font-size: 0.75rem;
   }
+}
+
+:root[data-theme="dark"] .mobile-menu {
+  background: rgba(17, 24, 39, 0.98) !important;
 }
 
 /* ============================================ */
@@ -979,7 +1150,7 @@ body {
 
 .scroll-indicator {
   position: absolute;
-  bottom: 2rem;
+  bottom: -2.1rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -1609,11 +1780,13 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .project-showcase-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(260px, 400px) 1fr;
   gap: 1.5rem;
   background: var(--bg-card);
   border-radius: 24px;
@@ -2208,9 +2381,12 @@ body {
   }
   
   /* Hero Section */
-  .hero-section {
-    padding: 5rem 1.2rem 2rem;
-  }
+/* Hero Section */
+.hero-section {
+  min-height: auto;
+  padding: 6rem 1.2rem 2rem;
+  align-items: flex-start;
+}
   
   .hero-content {
     grid-template-columns: 1fr;
@@ -2726,6 +2902,13 @@ body {
   }
 }
 
+/* Laptop / medium desktop fix for stretched project cards */
+@media screen and (min-width: 769px) and (max-width: 1300px) {
+  .project-showcase-card {
+    grid-template-columns: minmax(220px, 340px) 1fr;
+  }
+}
+
 /* ============================================ */
 /* UTILITY CLASSES
 /* ============================================ */
@@ -2791,4 +2974,47 @@ body {
 ::-moz-selection {
   background: var(--accent-primary);
   color: white;
+}
+/* =========================================================
+   CINEMATIC THEME TRANSITION
+   Radial reveal from the theme button / click position
+   ========================================================= */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 50%));
+  animation: theme-reveal 1100ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes theme-reveal {
+  0% {
+    clip-path: circle(
+      0% at var(--theme-x, 50%) var(--theme-y, 50%)
+    );
+  }
+
+  100% {
+    clip-path: circle(
+      150% at var(--theme-x, 50%) var(--theme-y, 50%)
+    );
+  }
+}
+
+/* Dark mode: active navigation item stays clearly visible */
+:root[data-theme="dark"] .nav-links li.active a {
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .nav-links a:hover {
+  color: #ffffff;
 }
