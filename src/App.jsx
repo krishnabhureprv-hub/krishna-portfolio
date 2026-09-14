@@ -168,21 +168,21 @@ function App() {
   const experience = [
     {
       id: 1,
-      company: "Thoughtsketch",
-      position: "Flutter Developer Intern",
-      location: "Pune",
-      startDate: "2025-01-01",
-      endDate: "2025-06-31",
+      company: "CareNX Innovations",
+      position: "Flutter Developer Intern & Product Dev & Research",
+      location: "Mumbai",
+      startDate: "2026-07-20",
+      endDate: null,
       type: "Internship",
       achievements: [
-        "Began a professional journey into mobile development by learning Flutter and Dart from the ground up and applying them to real production tasks within the first few weeks",
-        "Built and shipped multiple screens for cross platform mobile applications, focusing on responsive layouts and smooth user interactions",
-        "Learned and applied Provider based state management under guidance from senior developers, building a strong architectural foundation",
-        "Integrated REST APIs and tested endpoints using Postman, gaining hands on exposure to client server communication",
-        "Practiced version control and collaborative development using Git, contributing to a shared codebase alongside the team",
-        "Turned an entry level internship into the launchpad for a fast growing career in Flutter development"
+        "Refactored legacy architecture, cutting widget rebuilds ~40% and fixing memory leaks and FPS drops in high resolution scan rendering.",
+        "Integrated YOLO based AI Models for real time cervix detection and post capture image analysis.",
+        "Boosted primary camera zoom from 8x to 15x with a custom unsharp mask algorithm for sharper clarity.",
+        "Redesigned UI and optimized offline/online sync to Firestore, ensuring zero data loss in low bandwidth settings.",
+        "Used Platform Channels and Firebase Crashlytics for native integration and crash resolution; owned full Play Store release cycle.",
+        "Implemented pagination and chunked image loading to handle high resolution scans efficiently without memory overload."
       ],
-      technologies: ["Flutter", "Dart", "REST API", "Provider", "Git", "Postman"]
+      technologies: ["Flutter", "Firebase", "Firestore", "Platform Channels", "Dart"]
     },
     {
       id: 2,
@@ -204,21 +204,23 @@ function App() {
     },
     {
       id: 3,
-      company: "CareNX Innovations",
-      position: "Flutter Developer Intern & Product Development and Research",
-      location: "Mumbai",
-      startDate: "2026-07-20",
-      endDate: null,
+      company: "Thoughtsketch",
+      position: "Flutter Developer Intern",
+      location: "Pune",
+      startDate: "2025-01-01",
+      endDate: "2025-06-31",
       type: "Internship",
       achievements: [
-        "Developing Flutter applications integrated with Firebase services including Firestore, Authentication, and Cloud Storage for real time data management",
-        "Building native platform channel integrations in Flutter to communicate with hardware such as cameras and USB connected medical devices",
-        "Contributing to product research and development by exploring new technical approaches to improve app reliability and user experience",
-        "Collaborating with the product team to design features that bridge Flutter based interfaces with device level hardware capabilities",
-        "Working across the complete mobile development lifecycle, from research and prototyping to implementation and testing"
+        "Began a professional journey into mobile development by learning Flutter and Dart from the ground up and applying them to real production tasks within the first few weeks",
+        "Built and shipped multiple screens for cross platform mobile applications, focusing on responsive layouts and smooth user interactions",
+        "Learned and applied Provider based state management under guidance from senior developers, building a strong architectural foundation",
+        "Integrated REST APIs and tested endpoints using Postman, gaining hands on exposure to client server communication",
+        "Practiced version control and collaborative development using Git, contributing to a shared codebase alongside the team",
+        "Turned an entry level internship into the launchpad for a fast growing career in Flutter development"
       ],
-      technologies: ["Flutter", "Firebase", "Firestore", "Platform Channels", "Dart"]
+      technologies: ["Flutter", "Dart", "REST API", "Provider", "Git", "Postman"]
     }
+    
   ];
 
   // Projects Data - Expanded with more details
