@@ -3,78 +3,56 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ==========================================================================
-   DESIGN TOKENS — Swiss / Architectural Editorial Studio
-   Solid, high-contrast surfaces. Zero glows, zero blurs, strict 0px geometry.
+   DESIGN TOKENS — Clean 2-Tone Palette + Royal Blue Accent
+   Strict 0px border-radius, high contrast, zero glows.
    ========================================================================== */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #0E0E10;
-  --bg-surface: #161619;
-  --bg-elevated: #1D1D21;
+  --bg-canvas: #0F1115;
+  --bg-surface: #161920;
+  --bg-elevated: #1C2029;
 
-  --border-subtle: #27272A;
-  --border-strong: #3F3F46;
+  --border-subtle: #262A34;
+  --border-strong: #373D4C;
 
-  --text-primary: #F4F4F5;
-  --text-secondary: #A1A1AA;
-  --text-tertiary: #71717A;
+  --text-primary: #F3F4F6;
+  --text-secondary: #A1A6B4;
+  --text-tertiary: #8B92A3;
 
-  /* Primary Brand Accent: International Orange / Vermilion */
-  --accent-primary: #FF4D00;
-  --accent-primary-hover: #FF6420;
-  --accent-on-primary: #09090B;
-  --accent-text: #FF5F1A;
-
-  /* Flagship Project Solid Accents */
-  --project-cobalt: #2563EB;
-  --project-cobalt-text: #60A5FA;
-  --project-emerald: #059669;
-  --project-emerald-text: #34D399;
-  --project-amber: #D97706;
-  --project-amber-text: #FBBF24;
-  --project-crimson: #DC2626;
-  --project-crimson-text: #F87171;
+  /* Single Accent Color: Royal Blue */
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #3B82F6;
+  --accent-on-primary: #FFFFFF;
+  --accent-text: #60A5FA;
 
   /* Subtle Architectural Grid */
-  --grid-line: rgba(244, 244, 245, 0.032);
-  --blueprint-line: rgba(161, 161, 170, 0.12);
+  --grid-line: rgba(243, 244, 246, 0.025);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg-canvas: #F4F3EF;
+  --bg-canvas: #F8F9FA;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #EAE8E1;
+  --bg-elevated: #F1F3F6;
 
-  --border-subtle: #D4D4D8;
-  --border-strong: #A1A1AA;
+  --border-subtle: #E2E5EC;
+  --border-strong: #CBD1DD;
 
-  --text-primary: #09090B;
-  --text-secondary: #3F3F46;
-  --text-tertiary: #52525B;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-tertiary: #5B6472;
 
-  /* Primary Brand Accent: High-Contrast Vermilion */
-  --accent-primary: #EA580C;
-  --accent-primary-hover: #C2410C;
-  --accent-on-primary: #09090B;
-  --accent-text: #C2410C;
-
-  /* Flagship Project Solid Accents */
-  --project-cobalt: #2563EB;
-  --project-cobalt-text: #1D4ED8;
-  --project-emerald: #059669;
-  --project-emerald-text: #047857;
-  --project-amber: #D97706;
-  --project-amber-text: #B45309;
-  --project-crimson: #DC2626;
-  --project-crimson-text: #B91C1C;
+  /* Single Accent Color: Royal Blue */
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #1D4ED8;
+  --accent-on-primary: #FFFFFF;
+  --accent-text: #2563EB;
 
   /* Subtle Architectural Grid */
-  --grid-line: rgba(9, 9, 11, 0.042);
-  --blueprint-line: rgba(9, 9, 11, 0.09);
+  --grid-line: rgba(17, 24, 39, 0.032);
 }
 
 @theme inline {
@@ -92,18 +70,9 @@
   --color-accent-ink: var(--accent-on-primary);
   --color-accent-text: var(--accent-text);
 
-  --color-cobalt: var(--project-cobalt);
-  --color-cobalt-text: var(--project-cobalt-text);
-  --color-emerald: var(--project-emerald);
-  --color-emerald-text: var(--project-emerald-text);
-  --color-amber: var(--project-amber);
-  --color-amber-text: var(--project-amber-text);
-  --color-crimson: var(--project-crimson);
-  --color-crimson-text: var(--project-crimson-text);
-
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* ==========================================================================
@@ -129,17 +98,17 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
     background: var(--accent-primary);
-    color: #09090B;
+    color: #FFFFFF;
   }
 }
 
 /* ==========================================================================
-   ARCHITECTURAL SURFACES & HAIRLINE UTILITIES
+   SURFACES & UTILITIES
    ========================================================================== */
 .arch-grid-bg {
   background-image:
@@ -148,20 +117,12 @@
   background-size: 64px 64px;
 }
 
-.blueprint-grid-bg {
-  background-image:
-    linear-gradient(to right, var(--blueprint-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--blueprint-line) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
 .arch-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 0px;
 }
 
-/* Crisp architectural card hover: solid border color + 2px offset, zero glow */
 .arch-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -173,16 +134,16 @@
 }
 
 .arch-card:hover {
-  border-color: var(--card-accent, var(--accent-primary));
+  border-color: var(--accent-primary);
   transform: translate(-2px, -2px);
-  box-shadow: 2px 2px 0 0 var(--card-accent, var(--accent-primary));
+  box-shadow: 2px 2px 0 0 var(--accent-primary);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Sharp architectural scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -202,38 +163,7 @@
 }
 
 /* ==========================================================================
-   ANIMATIONS (Schematic dashed flow lines only — zero glow)
-   ========================================================================== */
-@keyframes pulseDash {
-  0% {
-    stroke-dashoffset: 32;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes pulseDashSlow {
-  0% {
-    stroke-dashoffset: 48;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.svg-pulse-flow {
-  stroke-dasharray: 6 6;
-  animation: pulseDash 1.4s linear infinite;
-}
-
-.svg-pulse-flow-slow {
-  stroke-dasharray: 6 10;
-  animation: pulseDashSlow 3.6s linear infinite;
-}
-
-/* ==========================================================================
-   VIEW TRANSITIONS API — Circular Theme Wipe (Preserved)
+   VIEW TRANSITIONS API — Circular Theme Wipe
    ========================================================================== */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -274,11 +204,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .svg-pulse-flow,
-  .svg-pulse-flow-slow {
-    animation: none !important;
   }
 
   ::view-transition-new(root) {
