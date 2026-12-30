@@ -71,8 +71,8 @@ export default function Navbar({ theme, onToggleTheme }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled ? 'border-line bg-surface' : 'border-line bg-canvas'
+      className={`arch-nav fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        scrolled ? 'border-line-strong' : 'border-line'
       }`}
     >
       <nav
