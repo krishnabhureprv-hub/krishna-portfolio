@@ -15,7 +15,7 @@ function applyTheme(nextTheme) {
   localStorage.setItem('portfolio-theme', nextTheme);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', nextTheme === 'dark' ? '#060913' : '#F8FAFC');
+    meta.setAttribute('content', nextTheme === 'dark' ? '#0E0E10' : '#F4F3EF');
   }
 }
 
@@ -65,7 +65,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="dot-grid-bg relative min-h-screen bg-canvas text-ink">
+      <div className="arch-grid-bg relative min-h-screen bg-canvas text-ink">
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
         <main>
           <Hero />
