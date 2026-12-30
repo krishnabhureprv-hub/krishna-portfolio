@@ -19,7 +19,7 @@ export default function ExperienceTimeline() {
   return (
     <section
       id="experience"
-      className="relative scroll-mt-20 border-b border-line px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative scroll-mt-20 border-b border-line bg-band px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -48,9 +48,9 @@ export default function ExperienceTimeline() {
               </p>
 
               {/* Compact summary grid */}
-              <div className="mt-8 grid grid-cols-2 gap-px border border-line bg-line">
+              <div className="mt-8 grid grid-cols-2 gap-3">
                 {summaryStats.map((stat) => (
-                  <div key={stat.label} className="bg-surface p-4">
+                  <div key={stat.label} className="arch-panel p-4">
                     <p className="text-xs text-subtle">{stat.label}</p>
                     <p className="mt-1 font-display text-base font-extrabold tracking-[-0.02em] tabular-nums text-ink sm:text-lg">
                       {stat.value}
@@ -84,7 +84,7 @@ export default function ExperienceTimeline() {
                   >
                     {/* Sharp square node marker */}
                     <span
-                      className={`absolute -left-7 top-6 h-2.5 w-2.5 rounded-none ring-4 ring-canvas sm:-left-9 ${
+                      className={`absolute -left-7 top-6 h-2.5 w-2.5 rounded-none ring-4 ring-band sm:-left-9 ${
                         isCurrent ? 'bg-accent' : 'bg-line-strong'
                       }`}
                       aria-hidden="true"
@@ -95,7 +95,7 @@ export default function ExperienceTimeline() {
                         className={`h-[3px] w-full ${isCurrent ? 'bg-accent' : 'bg-line-strong'}`}
                       />
 
-                      <div className="p-5 sm:p-6">
+                      <div className="p-6 sm:p-7">
                         <div className="flex flex-col gap-3 border-b border-line pb-4 sm:flex-row sm:items-start sm:justify-between">
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
@@ -103,17 +103,17 @@ export default function ExperienceTimeline() {
                                 className={`inline-flex items-center gap-1.5 rounded-none border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${
                                   isCurrent
                                     ? 'border-accent bg-accent text-accent-ink'
-                                    : 'border-line-strong bg-elevated text-ink'
+                                    : 'arch-tag'
                                 }`}
                               >
                                 <Calendar className="h-3 w-3" />
                                 {formatPeriod(role.startDate, role.endDate)}
                               </span>
-                              <span className="border border-line bg-elevated px-2 py-0.5 text-[11px] tabular-nums text-muted">
+                              <span className="arch-tag px-2 py-0.5 text-[11px] tabular-nums text-muted">
                                 {calculateDuration(role.startDate, role.endDate)}
                               </span>
                               {isCurrent && (
-                                <span className="inline-flex items-center gap-1.5 border border-line-strong bg-canvas px-2 py-0.5 text-[11px] font-semibold text-ink">
+                                <span className="inline-flex items-center gap-1.5 border border-line-strong bg-well px-2 py-0.5 text-[11px] font-semibold text-ink">
                                   <span className="h-1.5 w-1.5 rounded-none bg-accent" />
                                   Current
                                 </span>
@@ -136,7 +136,7 @@ export default function ExperienceTimeline() {
                             </div>
                           </div>
 
-                          <span className="shrink-0 self-start border border-line bg-elevated px-2 py-0.5 text-[11px] font-medium text-subtle">
+                          <span className="arch-tag shrink-0 self-start px-2.5 py-0.5 text-[11px] font-medium text-muted">
                             {role.type}
                           </span>
                         </div>
@@ -162,7 +162,7 @@ export default function ExperienceTimeline() {
                           {role.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-none border border-line bg-elevated px-2.5 py-1 text-[11px] font-medium text-ink"
+                              className="arch-tag px-2.5 py-1 text-[11px] font-medium"
                             >
                               {tech}
                             </span>
