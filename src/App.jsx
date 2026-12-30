@@ -15,18 +15,18 @@ function applyTheme(nextTheme) {
   localStorage.setItem('portfolio-theme', nextTheme);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', nextTheme === 'dark' ? '#0F1115' : '#F8F9FA');
+    meta.setAttribute('content', nextTheme === 'dark' ? '#050507' : '#F3F4F6');
   }
 }
 
 export default function App() {
-  // Default to dark mode unless the user explicitly saved light
+  // Default to light mode on first load unless the user explicitly saved dark
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('portfolio-theme');
-      return saved === 'light' || saved === 'dark' ? saved : 'dark';
+      return saved === 'dark' || saved === 'light' ? saved : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -65,7 +65,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="arch-grid-bg relative min-h-screen bg-canvas text-ink">
+      <div className="relative min-h-screen bg-canvas text-ink">
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
         <main>
           <Hero />
