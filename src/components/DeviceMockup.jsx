@@ -146,7 +146,7 @@ export function BrowserWindow({
 
   return (
     <div
-      className={`overflow-hidden rounded-none border border-line-strong bg-surface ${className}`}
+      className={`arch-device overflow-hidden rounded-none border border-line-strong bg-surface ${className}`}
     >
       {/* Clean Royal Blue top hairline */}
       <div className="h-[2px] w-full bg-accent" />
@@ -223,18 +223,18 @@ export function PhoneFrame({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-none border-2 border-line-strong bg-[#0F1115] p-1 ${className}`}
+      className={`arch-device relative overflow-hidden rounded-none border-2 border-line-strong bg-device-bezel p-1 ${className}`}
     >
       {/* Clean Royal Blue top hairline */}
       <div className="mb-1 h-[2px] w-full bg-accent" />
 
       {/* Inner screen */}
-      <div className="relative aspect-[9/19] w-full overflow-hidden rounded-none border border-[#262A34] bg-canvas">
+      <div className="relative aspect-[9/19] w-full overflow-hidden rounded-none border border-device-line bg-well">
         {/* Status bar */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-[#0F1115]/90 px-2.5 py-1">
-          <span className="text-[8px] font-semibold tabular-nums text-[#F3F4F6]">9:41</span>
-          <div className="h-1.5 w-8 bg-[#262A34]" />
-          <Wifi className="h-2.5 w-2.5 text-[#F3F4F6]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-device-bar px-2.5 py-1">
+          <span className="text-[8px] font-semibold tabular-nums text-device-fg">9:41</span>
+          <div className="h-1.5 w-8 bg-device-line" />
+          <Wifi className="h-2.5 w-2.5 text-device-fg" />
         </div>
 
         {activeSrc ? (
@@ -268,7 +268,7 @@ export function PhoneFrame({
         )}
 
         {/* Home indicator */}
-        <div className="pointer-events-none absolute bottom-1.5 left-1/2 z-20 h-[2px] w-10 -translate-x-1/2 bg-[#F3F4F6]/60" />
+        <div className="pointer-events-none absolute bottom-1.5 left-1/2 z-20 h-[2px] w-10 -translate-x-1/2 bg-device-fg/60" />
       </div>
     </div>
   );
