@@ -14,7 +14,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-x-clip border-b border-line px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36 lg:pb-24"
+      className="relative overflow-x-clip border-b border-line bg-canvas px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36 lg:pb-24"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -25,7 +25,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2.5 rounded-none border border-line-strong bg-surface px-3.5 py-1.5 font-sans text-[13px] font-medium text-ink"
+              className="arch-panel inline-flex items-center gap-2.5 px-3.5 py-1.5 font-sans text-[13px] font-medium text-ink"
             >
               <span className="h-2 w-2 shrink-0 rounded-none bg-accent" aria-hidden="true" />
               {PERSONAL_INFO.availability}
@@ -87,41 +87,46 @@ export default function Hero() {
             transition={{ duration: 0.56, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-2xl lg:col-span-6 lg:max-w-none"
           >
-            <div className="relative border border-line bg-surface p-4 pb-6 sm:p-5 sm:pb-6">
-              <div className="mb-4 flex items-center justify-between border-b border-line pb-2.5">
-                <div className="flex items-center gap-2 text-xs font-medium text-muted">
+            <div className="arch-panel relative overflow-hidden">
+              <div className="h-[3px] w-full bg-accent" />
+
+              <div className="flex items-center justify-between border-b border-line px-5 py-3">
+                <div className="flex items-center gap-2 text-xs font-semibold text-ink">
                   <span className="h-2 w-2 rounded-none bg-accent" aria-hidden="true" />
                   <span>Web &amp; Mobile Preview</span>
                 </div>
                 <span className="text-xs text-subtle">Built by Krishna</span>
               </div>
 
-              <div className="relative pb-6">
-                <div className="w-[92%] sm:w-[89%]">
-                  <BrowserWindow
-                    src="/showcase/ai-erp-dashboard.png"
-                    label="Architectural Intelligence"
-                    urlLabel="architectural-intelligence.app"
-                    aspectClass="aspect-[16/10]"
-                  />
-                </div>
+              {/* Darker/distinct inset well for mockups */}
+              <div className="border-b border-line bg-well p-4 pb-8 sm:p-6 sm:pb-10">
+                <div className="relative pb-6">
+                  <div className="w-[92%] sm:w-[89%]">
+                    <BrowserWindow
+                      src="/showcase/ai-erp-dashboard.png"
+                      label="Architectural Intelligence"
+                      urlLabel="architectural-intelligence.app"
+                      aspectClass="aspect-[16/10]"
+                    />
+                  </div>
 
-                <div className="absolute right-0 -bottom-2 z-20 w-[31%] max-w-[164px] sm:w-[29%]">
-                  <PhoneFrame
-                    src="/showcase/billdot-dashboard.png"
-                    label="Bill Dot"
-                  />
+                  <div className="absolute right-0 -bottom-2 z-20 w-[31%] max-w-[164px] sm:w-[29%]">
+                    <PhoneFrame
+                      src="/showcase/billdot-dashboard.png"
+                      label="Bill Dot"
+                    />
+                  </div>
                 </div>
               </div>
 
               {/* Clean bottom metric strip */}
-              <div className="relative z-10 mt-6 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
+              <div className="grid grid-cols-1 divide-y divide-line bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {HERO_BADGES.map((badge) => {
                   const Icon = BADGE_ICON_MAP[badge.id];
                   return (
                     <div
                       key={badge.id}
-                      className="flex items-center gap-2.5 bg-canvas px-3 py-2.5"
+                      className="flex items-center gap-2.5 px-4 py-3.5"
                     >
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-none bg-accent text-accent-ink">
                         <Icon className="h-3.5 w-3.5" />
@@ -140,17 +145,17 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Bottom Proof Strip */}
+        {/* Bottom Proof Strip: Distinct elevated cards */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-14 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
+          className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
         >
           {HERO_PROOF_STATS.map((stat) => (
             <div
               key={stat.label}
-              className="group relative bg-surface p-5 transition-colors hover:bg-elevated"
+              className="arch-card group relative p-5 sm:p-6"
             >
               <span
                 className="absolute inset-x-0 top-0 h-[2px] bg-transparent transition-colors group-hover:bg-accent"
@@ -159,7 +164,7 @@ export default function Hero() {
               <p className="font-display text-2xl font-extrabold tracking-[-0.025em] tabular-nums text-ink sm:text-[1.75rem]">
                 {stat.value}
               </p>
-              <p className="mt-1 font-display text-sm font-semibold text-ink">{stat.label}</p>
+              <p className="mt-1.5 font-display text-sm font-semibold text-ink">{stat.label}</p>
               <p className="mt-1 text-xs text-muted">{stat.detail}</p>
             </div>
           ))}
