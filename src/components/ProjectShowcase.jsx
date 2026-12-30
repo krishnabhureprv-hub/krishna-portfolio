@@ -74,7 +74,7 @@ export default function ProjectShowcase() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-20 border-b border-line px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative scroll-mt-20 border-b border-line bg-band px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
@@ -133,15 +133,15 @@ export default function ProjectShowcase() {
                 <div className="h-[3px] w-full shrink-0 bg-accent" />
 
                 <div
-                  className={`flex h-full flex-col gap-7 p-6 sm:p-8 ${
+                  className={`flex h-full flex-col ${
                     isFull && !isSindi
-                      ? 'lg:grid lg:grid-cols-12 lg:items-center lg:gap-10'
+                      ? 'lg:grid lg:grid-cols-12'
                       : ''
                   }`}
                 >
                   {/* Copy block */}
                   <div
-                    className={`flex flex-col ${
+                    className={`flex flex-col justify-center p-6 sm:p-8 ${
                       isFull && !isSindi ? 'lg:col-span-5' : ''
                     } ${!isFull ? 'flex-1' : ''}`}
                   >
@@ -150,7 +150,7 @@ export default function ProjectShowcase() {
                         {project.isNdaSafe && <ShieldCheck className="h-3.5 w-3.5 shrink-0" />}
                         {project.category}
                       </span>
-                      <span className="text-xs tabular-nums text-subtle">
+                      <span className="text-xs font-medium tabular-nums text-subtle">
                         {project.year}
                       </span>
                     </div>
@@ -167,12 +167,12 @@ export default function ProjectShowcase() {
                       {project.pitch}
                     </p>
 
-                    {/* Clean highlight tags */}
+                    {/* Distinct pills/tags */}
                     <div className="mt-5 flex flex-wrap gap-2">
                       {project.metricPills.map((pill) => (
                         <span
                           key={pill}
-                          className="rounded-none border border-line bg-elevated px-2.5 py-1 text-xs font-medium tabular-nums text-ink"
+                          className="arch-tag px-2.5 py-1 text-xs font-medium tabular-nums"
                         >
                           {pill}
                         </span>
@@ -186,13 +186,17 @@ export default function ProjectShowcase() {
                     </div>
                   </div>
 
-                  {/* Visual Stage */}
+                  {/* Inset Visual / Mockup Well with crisp 1px internal divider */}
                   <div
-                    className={`${
-                      isFull && !isSindi ? 'lg:col-span-7' : isSindi ? 'mt-2' : 'mt-auto pt-2'
+                    className={`flex items-center bg-well p-6 sm:p-8 ${
+                      isFull && !isSindi
+                        ? 'border-t border-line lg:col-span-7 lg:border-t-0 lg:border-l'
+                        : 'border-t border-line'
                     }`}
                   >
-                    <ProjectCardVisual project={project} />
+                    <div className="w-full">
+                      <ProjectCardVisual project={project} />
+                    </div>
                   </div>
                 </div>
               </motion.article>
@@ -216,18 +220,18 @@ export default function ProjectShowcase() {
             <span className="h-px flex-1 bg-line" />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {EARLIER_BUILDS.map((build) => (
               <div
                 key={build.id}
-                className="arch-card flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
+                className="arch-card flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <h4 className="font-display text-base font-bold text-ink">
                       {build.title}
                     </h4>
-                    <span className="border border-line bg-elevated px-2 py-0.5 text-[11px] font-medium tabular-nums text-subtle">
+                    <span className="arch-tag px-2 py-0.5 text-[11px] font-medium tabular-nums text-muted">
                       {build.year}
                     </span>
                   </div>
@@ -237,11 +241,11 @@ export default function ProjectShowcase() {
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {build.description}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3">
                     {build.tech.map((item) => (
                       <span
                         key={item}
-                        className="rounded-none border border-line bg-elevated px-2 py-0.5 text-[11px] text-muted"
+                        className="arch-tag px-2 py-0.5 text-[11px] font-medium"
                       >
                         {item}
                       </span>
