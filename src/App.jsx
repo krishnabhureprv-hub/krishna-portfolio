@@ -15,12 +15,12 @@ function applyTheme(nextTheme) {
   localStorage.setItem('portfolio-theme', nextTheme);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', nextTheme === 'dark' ? '#0E0E10' : '#F4F3EF');
+    meta.setAttribute('content', nextTheme === 'dark' ? '#0F1115' : '#F8F9FA');
   }
 }
 
 export default function App() {
-  // Dark-First Precision Engineering: default to dark unless the user explicitly saved light
+  // Default to dark mode unless the user explicitly saved light
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('portfolio-theme');
