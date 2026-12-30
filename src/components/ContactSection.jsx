@@ -1,13 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  Mail,
-  MessageSquare,
-  Phone,
-} from 'lucide-react';
+import { ArrowUpRight, Mail, MessageSquare, Phone } from 'lucide-react';
 import { PERSONAL_INFO, PROJECT_SCOPES } from '../data/portfolioData';
-import { handleSpotlightMove } from '../utils/ui';
 
 function GithubIcon({ className }) {
   return (
@@ -46,6 +40,7 @@ export default function ContactSection() {
       href: `mailto:${PERSONAL_INFO.email}`,
       icon: Mail,
       external: false,
+      accent: 'var(--accent-primary)',
     },
     {
       label: 'Phone',
@@ -53,6 +48,7 @@ export default function ContactSection() {
       href: `tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`,
       icon: Phone,
       external: false,
+      accent: '#2563EB',
     },
     {
       label: 'GitHub',
@@ -60,6 +56,7 @@ export default function ContactSection() {
       href: PERSONAL_INFO.githubUrl,
       icon: GithubIcon,
       external: true,
+      accent: '#059669',
     },
     {
       label: 'LinkedIn',
@@ -67,40 +64,39 @@ export default function ContactSection() {
       href: PERSONAL_INFO.linkedinUrl,
       icon: LinkedinIcon,
       external: true,
+      accent: '#D97706',
     },
   ];
 
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Main Smart Project Inquiry Card */}
+        {/* Main Smart Project Inquiry Block */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55 }}
-          onMouseMove={handleSpotlightMove}
-          className="spotlight-card glass-panel relative overflow-hidden rounded-[2rem] p-6 sm:p-10 lg:p-12"
+          transition={{ duration: 0.48 }}
+          className="arch-panel relative overflow-hidden"
         >
-          {/* Ambient radial glow */}
-          <div
-            className="pointer-events-none absolute -top-28 left-1/2 h-80 w-[640px] -translate-x-1/2 rounded-full blur-[110px]"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(59,130,246,0.22) 0%, rgba(6,182,212,0.12) 45%, transparent 72%)',
-            }}
-          />
+          {/* Solid top International Orange accent bar */}
+          <div className="h-[4px] w-full bg-accent" />
 
-          <div className="relative z-10 mx-auto max-w-3xl text-center">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-              Start a Build
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          <div className="mx-auto max-w-3xl px-6 py-10 text-center sm:px-10 sm:py-14">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-2 w-2 rounded-none bg-accent" aria-hidden="true" />
+              <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent-text">
+                Start a Build
+              </p>
+            </div>
+
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl lg:text-5xl">
               Have a product or system in mind?
             </h2>
+
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
               Whether you&apos;re launching a multi-tenant SaaS, an offline-first mobile app, or a
               hardware-connected product—let&apos;s architect it right.
@@ -112,7 +108,7 @@ export default function ContactSection() {
                 Select Scope to Pre-fill Your Inquiry
               </p>
               <div
-                className="flex flex-wrap items-center justify-center gap-2.5"
+                className="flex flex-wrap items-center justify-center gap-2"
                 role="radiogroup"
                 aria-label="Select project scope"
               >
@@ -125,10 +121,10 @@ export default function ContactSection() {
                       role="radio"
                       aria-checked={isActive}
                       onClick={() => setSelectedScopeId(scope.id)}
-                      className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-xs font-medium transition-all ${
+                      className={`cursor-pointer rounded-none border px-4 py-2 font-display text-xs font-semibold transition-colors ${
                         isActive
-                          ? 'border-accent bg-accent/18 text-ink shadow-[0_0_20px_rgba(59,130,246,0.22)]'
-                          : 'border-line bg-surface/75 text-muted hover:border-line-strong hover:text-ink'
+                          ? 'border-accent bg-accent text-accent-ink'
+                          : 'border-line-strong bg-canvas text-muted hover:border-ink hover:text-ink'
                       }`}
                     >
                       {scope.label}
@@ -138,20 +134,20 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Dynamic preview line */}
-            <div className="mx-auto mt-5 max-w-xl rounded-xl border border-line bg-canvas/60 px-4 py-3 text-left font-mono text-[11px] leading-relaxed text-muted">
-              <span className="text-emerald-400">prefill</span>
+            {/* Dynamic preview block */}
+            <div className="mx-auto mt-5 max-w-xl rounded-none border border-line bg-canvas px-4 py-3 text-left font-mono text-[11px] leading-relaxed text-muted">
+              <span className="font-semibold text-emerald-text">prefill</span>
               <span className="text-subtle">: </span>
               &ldquo;{selectedScope.message}&rdquo;
             </div>
 
-            {/* Primary Inquiry CTAs */}
+            {/* Primary Inquiry CTAs — solid color-block inversions */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-[#04120C] shadow-lg shadow-emerald-500/25 transition-all hover:scale-[1.02] hover:bg-emerald-400"
+                className="group inline-flex items-center gap-2 rounded-none border border-emerald bg-emerald px-6 py-3.5 font-display text-sm font-bold text-[#09090B] transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
               >
                 <MessageSquare className="h-4 w-4" />
                 Message on WhatsApp
@@ -160,18 +156,18 @@ export default function ContactSection() {
 
               <a
                 href={mailtoHref}
-                className="group inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-all hover:border-accent/50 hover:bg-elevated"
+                className="group inline-flex items-center gap-2 rounded-none border border-line-strong bg-surface px-6 py-3.5 font-display text-sm font-bold text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
               >
-                <Mail className="h-4 w-4 text-accent" />
+                <Mail className="h-4 w-4" />
                 Send an Email
-                <ArrowUpRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </div>
         </motion.div>
 
-        {/* Horizontal Direct Contact Cards Row */}
-        <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Horizontal Direct Contact Hairline Row */}
+        <div className="mt-5 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {directCards.map((card) => {
             const Icon = card.icon;
             return (
@@ -180,21 +176,27 @@ export default function ContactSection() {
                 href={card.href}
                 target={card.external ? '_blank' : undefined}
                 rel={card.external ? 'noopener noreferrer' : undefined}
-                onMouseMove={handleSpotlightMove}
-                className="spotlight-card glass-panel group flex items-center justify-between gap-3 rounded-2xl p-4 transition-colors hover:border-accent/40"
+                className="group relative flex items-center justify-between gap-3 bg-surface p-4 transition-colors hover:bg-elevated"
               >
-                <div className="relative z-10 flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated text-accent">
+                <span
+                  className="absolute inset-x-0 top-0 h-[2px] bg-transparent transition-colors group-hover:bg-[var(--link-accent)]"
+                  style={{ '--link-accent': card.accent }}
+                  aria-hidden="true"
+                />
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-line bg-elevated text-ink transition-colors group-hover:border-line-strong">
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
                       {card.label}
                     </p>
-                    <p className="truncate text-sm font-medium text-ink">{card.value}</p>
+                    <p className="truncate font-display text-sm font-semibold text-ink">
+                      {card.value}
+                    </p>
                   </div>
                 </div>
-                <ArrowUpRight className="relative z-10 h-4 w-4 shrink-0 text-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
               </a>
             );
           })}
