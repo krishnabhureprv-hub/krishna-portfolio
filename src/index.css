@@ -3,43 +3,26 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ==========================================================================
-   DESIGN TOKENS — Clean 2-Tone Palette + Royal Blue Accent
-   Strict 0px border-radius, high contrast, zero glows.
+   DESIGN TOKENS — Light-First High-Contrast Surfaces + Royal Blue Accent
+   Strict 0px border-radius, crisp physical separation, zero neon glows.
    ========================================================================== */
 :root,
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg-canvas: #0F1115;
-  --bg-surface: #161920;
-  --bg-elevated: #1C2029;
-
-  --border-subtle: #262A34;
-  --border-strong: #373D4C;
-
-  --text-primary: #F3F4F6;
-  --text-secondary: #A1A6B4;
-  --text-tertiary: #8B92A3;
-
-  /* Single Accent Color: Royal Blue */
-  --accent-primary: #2563EB;
-  --accent-primary-hover: #3B82F6;
-  --accent-on-primary: #FFFFFF;
-  --accent-text: #60A5FA;
-
-  /* Subtle Architectural Grid */
-  --grid-line: rgba(243, 244, 246, 0.025);
-}
-
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg-canvas: #F8F9FA;
+  --bg-canvas: #F3F4F6;
+  --bg-band: #E5E7EB;
+  --bg-nav: #FFFFFF;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #F1F3F6;
+  --bg-elevated: #F3F4F6;
+  --bg-well: #F8F9FA;
+  --bg-tag: #F3F4F6;
+  --bg-scrim: rgba(17, 24, 39, 0.65);
 
-  --border-subtle: #E2E5EC;
-  --border-strong: #CBD1DD;
+  --border-subtle: #D1D5DB;
+  --border-strong: #9CA3AF;
+  --border-well: #D1D5DB;
+  --border-tag: #D1D5DB;
 
   --text-primary: #111827;
   --text-secondary: #4B5563;
@@ -50,17 +33,77 @@
   --accent-primary-hover: #1D4ED8;
   --accent-on-primary: #FFFFFF;
   --accent-text: #2563EB;
+  --card-hover-border: #2563EB;
 
-  /* Subtle Architectural Grid */
-  --grid-line: rgba(17, 24, 39, 0.032);
+  /* Device Frame Tokens */
+  --device-bezel: #1F2937;
+  --device-bar-bg: #111827;
+  --device-bar-fg: #F9FAFB;
+  --device-bar-line: #374151;
+
+  /* Clean Architectural Depth */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.10);
+  --shadow-device: 0 8px 22px rgba(17, 24, 39, 0.14);
+  --shadow-nav: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #050507;
+  --bg-band: #0E1015;
+  --bg-nav: #0E1015;
+  --bg-surface: #1A1D24;
+  --bg-elevated: #232833;
+  --bg-well: #0A0C10;
+  --bg-tag: #262C38;
+  --bg-scrim: rgba(0, 0, 0, 0.78);
+
+  --border-subtle: #323846;
+  --border-strong: #475066;
+  --border-well: #323846;
+  --border-tag: #3B4354;
+
+  --text-primary: #F3F4F6;
+  --text-secondary: #A1A6B4;
+  --text-tertiary: #8D96A8;
+
+  /* Single Accent Color: Royal Blue */
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #3B82F6;
+  --accent-on-primary: #FFFFFF;
+  --accent-text: #60A5FA;
+  --card-hover-border: #3B82F6;
+
+  /* Device Frame Tokens */
+  --device-bezel: #090A0D;
+  --device-bar-bg: #111318;
+  --device-bar-fg: #F3F4F6;
+  --device-bar-line: #323846;
+
+  /* Clean Physical Depth (Zero Neon Glow) */
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 24px rgba(0, 0, 0, 0.60);
+  --shadow-device: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-nav: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
   --color-canvas: var(--bg-canvas);
+  --color-band: var(--bg-band);
+  --color-nav: var(--bg-nav);
   --color-surface: var(--bg-surface);
   --color-elevated: var(--bg-elevated);
+  --color-well: var(--bg-well);
+  --color-tag: var(--bg-tag);
+  --color-scrim: var(--bg-scrim);
+
   --color-line: var(--border-subtle);
   --color-line-strong: var(--border-strong);
+  --color-well-line: var(--border-well);
+  --color-tag-line: var(--border-tag);
+
   --color-ink: var(--text-primary);
   --color-muted: var(--text-secondary);
   --color-subtle: var(--text-tertiary);
@@ -69,6 +112,11 @@
   --color-accent-hover: var(--accent-primary-hover);
   --color-accent-ink: var(--accent-on-primary);
   --color-accent-text: var(--accent-text);
+
+  --color-device-bezel: var(--device-bezel);
+  --color-device-bar: var(--device-bar-bg);
+  --color-device-fg: var(--device-bar-fg);
+  --color-device-line: var(--device-bar-line);
 
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -103,40 +151,58 @@
 
   ::selection {
     background: var(--accent-primary);
-    color: #FFFFFF;
+    color: var(--accent-on-primary);
   }
 }
 
 /* ==========================================================================
-   SURFACES & UTILITIES
+   LAYERED SURFACES & UTILITIES
    ========================================================================== */
-.arch-grid-bg {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+.arch-nav {
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-nav);
 }
 
 .arch-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 0px;
+  box-shadow: var(--shadow-card);
 }
 
 .arch-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 0px;
+  box-shadow: var(--shadow-card);
   transition:
     border-color 180ms ease,
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow 180ms ease;
 }
 
 .arch-card:hover {
-  border-color: var(--accent-primary);
-  transform: translate(-2px, -2px);
-  box-shadow: 2px 2px 0 0 var(--accent-primary);
+  border-color: var(--card-hover-border);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.arch-well {
+  background-color: var(--bg-well);
+  border: 1px solid var(--border-well);
+  border-radius: 0px;
+}
+
+.arch-tag {
+  background-color: var(--bg-tag);
+  border: 1px solid var(--border-tag);
+  border-radius: 0px;
+  color: var(--text-primary);
+}
+
+.arch-device {
+  box-shadow: var(--shadow-device);
 }
 
 .tabular-nums {
