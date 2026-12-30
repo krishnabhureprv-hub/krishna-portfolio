@@ -53,13 +53,13 @@ export const HERO_FLOATING_BADGES = [
     id: 'latency',
     label: '13.8s → 2.2s',
     sublabel: 'Capture Latency',
-    accent: 'cyan',
+    accent: 'amber',
   },
   {
     id: 'loc',
     label: '150K+ LOC',
     sublabel: 'Production Code',
-    accent: 'blue',
+    accent: 'cobalt',
   },
   {
     id: 'zero-server',
@@ -79,10 +79,11 @@ export const FLAGSHIP_PROJECTS = [
     year: '2026',
     span: 'full',
     accent: {
-      primary: '#3B82F6',
-      secondary: '#06B6D4',
-      gradient: 'from-blue-500/20 via-cyan-500/10 to-transparent',
-      pill: 'border-blue-500/30 bg-blue-500/10 text-blue-400',
+      primary: '#2563EB',
+      onPrimary: '#FFFFFF',
+      textClass: 'text-cobalt-text',
+      borderClass: 'border-cobalt',
+      bgClass: 'bg-cobalt',
     },
     pitch:
       'Multi-tenant hardware operations ERP running QC sampling, serialized inventory, BOM readiness, repair/warranty desk, and GST proforma invoicing—entirely on Firebase’s free Spark tier with zero backend servers.',
@@ -170,10 +171,11 @@ export const FLAGSHIP_PROJECTS = [
     year: '2026',
     span: 'half',
     accent: {
-      primary: '#06B6D4',
-      secondary: '#10B981',
-      gradient: 'from-cyan-500/20 via-emerald-500/10 to-transparent',
-      pill: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400',
+      primary: '#059669',
+      onPrimary: '#09090B',
+      textClass: 'text-emerald-text',
+      borderClass: 'border-emerald',
+      bgClass: 'bg-emerald',
     },
     pitch:
       'Real-time CRM and sales pipeline engineered for Indian healthcare sales teams targeting hospitals, clinics, and doctors—with strict org isolation, duplicate phone prevention, and INR revenue tracking.',
@@ -260,10 +262,11 @@ export const FLAGSHIP_PROJECTS = [
     year: '2026',
     span: 'half',
     accent: {
-      primary: '#10B981',
-      secondary: '#3B82F6',
-      gradient: 'from-emerald-500/20 via-blue-500/10 to-transparent',
-      pill: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
+      primary: '#DC2626',
+      onPrimary: '#FFFFFF',
+      textClass: 'text-crimson-text',
+      borderClass: 'border-crimson',
+      bgClass: 'bg-crimson',
     },
     pitch:
       'High-speed, offline-first multi-shop POS and billing system for Indian retail counters—featuring multi-protocol thermal printing and 3-tier cached product photos on Firebase’s free Spark tier.',
@@ -351,10 +354,11 @@ export const FLAGSHIP_PROJECTS = [
     span: 'full',
     isNdaSafe: true,
     accent: {
-      primary: '#06B6D4',
-      secondary: '#3B82F6',
-      gradient: 'from-cyan-500/20 via-blue-500/10 to-emerald-500/10',
-      pill: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400',
+      primary: '#D97706',
+      onPrimary: '#09090B',
+      textClass: 'text-amber-text',
+      borderClass: 'border-amber',
+      bgClass: 'bg-amber',
     },
     pitch:
       'Owned the end-to-end transformation of a point-of-care diagnostic imaging app from prototype into a hardware-integrated, offline-resilient clinical platform with a companion web portal.',
@@ -450,7 +454,7 @@ export const CAPABILITIES = [
     title: 'Cross-Platform Product Engineering',
     description:
       'Unified, token-driven interfaces crafted for desktop web, mobile, and kiosk form factors—engineered for 60fps clarity and long-term maintainability.',
-    accent: 'blue',
+    accent: 'cobalt',
     tags: [
       'Flutter (Web, Android, iOS, Desktop)',
       'React 19',
@@ -468,7 +472,7 @@ export const CAPABILITIES = [
     title: 'Zero-Server Multi-Tenant Architecture',
     description:
       'High-integrity cloud architectures built to eliminate idle server costs while guaranteeing strict org isolation, offline resilience, and constant-time reads.',
-    accent: 'cyan',
+    accent: 'emerald',
     tags: [
       'Firebase Auth & Firestore',
       'Zero-Trust Security Rules RBAC',
@@ -484,7 +488,7 @@ export const CAPABILITIES = [
     title: 'Native Systems & Hardware Integration',
     description:
       'Dropping beneath the UI layer into Kotlin, C/C++, and serial protocols when apps need direct sensor control, thermal printers, or locked-down kiosk fleets.',
-    accent: 'emerald',
+    accent: 'amber',
     tags: [
       'Kotlin Platform Channels',
       'C/C++ Dart FFI',
@@ -501,7 +505,7 @@ export const CAPABILITIES = [
     title: 'On-Device AI & High-Performance Engines',
     description:
       'Deterministic financial engines, isolate-backed document pipelines, local streaming, and edge ML inference running smoothly on commodity hardware.',
-    accent: 'blue',
+    accent: 'crimson',
     tags: [
       'TFLite & PyTorch Mobile',
       'Dart Isolates',
