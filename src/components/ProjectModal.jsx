@@ -54,14 +54,14 @@ function ProjectModalDialog({ project, onClose }) {
       aria-modal="true"
       aria-labelledby={`modal-title-${project.id}`}
     >
-      {/* Solid flat scrim — zero blur */}
+      {/* Flat dark backdrop */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}
         onClick={onClose}
-        className="absolute inset-0 bg-black/80"
+        className="absolute inset-0 bg-black/75"
       />
 
       {/* Sharp 0px Modal container */}
@@ -72,31 +72,22 @@ function ProjectModalDialog({ project, onClose }) {
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-none border border-line-strong bg-surface"
       >
-        {/* Solid project accent bar */}
-        <div
-          className="h-[4px] w-full shrink-0"
-          style={{ backgroundColor: project.accent.primary }}
-        />
+        {/* Solid Royal Blue top accent bar */}
+        <div className="h-[3px] w-full shrink-0 bg-accent" />
 
         {/* Header */}
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-7 sm:py-5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span
-                className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-[0.06em]"
-                style={{
-                  backgroundColor: project.accent.primary,
-                  color: project.accent.onPrimary,
-                }}
-              >
+              <span className="inline-flex items-center gap-1.5 rounded-none bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-accent-ink">
                 {project.isNdaSafe && <ShieldCheck className="h-3.5 w-3.5" />}
                 {project.category}
               </span>
-              <span className="font-mono text-[11px] text-subtle">{project.badge}</span>
+              <span className="text-xs text-subtle">{project.badge}</span>
             </div>
             <h3
               id={`modal-title-${project.id}`}
-              className="mt-2.5 font-display text-xl font-extrabold tracking-[-0.03em] text-ink sm:text-2xl"
+              className="mt-2.5 font-display text-xl font-extrabold tracking-[-0.025em] text-ink sm:text-2xl"
             >
               {project.title}
             </h3>
@@ -105,7 +96,7 @@ function ProjectModalDialog({ project, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close case study"
+            aria-label="Close project details"
             className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-none border border-line-strong bg-canvas text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
           >
             <X className="h-4 w-4" />
@@ -114,27 +105,23 @@ function ProjectModalDialog({ project, onClose }) {
 
         {/* Scrollable body */}
         <div className="flex-1 space-y-7 overflow-y-auto px-5 py-6 sm:px-7">
-          {/* Summary stats hairline grid */}
+          {/* Summary stats strip */}
           <div className="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
             {project.summaryStats.map((stat) => (
               <div key={stat.label} className="bg-elevated p-4">
-                <p className="font-mono text-base font-bold tabular-nums text-ink sm:text-lg">
+                <p className="font-display text-lg font-bold tabular-nums text-ink">
                   {stat.value}
                 </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
-                  {stat.label}
-                </p>
+                <p className="mt-0.5 text-xs text-muted">{stat.label}</p>
               </div>
             ))}
           </div>
 
-          {/* Media Gallery OR NDA-Safe Architecture Graphic */}
+          {/* Media Gallery OR NDA-Safe Summary */}
           <div>
-            <div className="mb-3 flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-subtle">
-              <Layers className="h-3.5 w-3.5" style={{ color: project.accent.primary }} />
-              {project.isNdaSafe
-                ? 'Architecture & Performance Schematic'
-                : 'Interactive Media Gallery'}
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-subtle">
+              <Layers className="h-3.5 w-3.5 text-accent-text" />
+              {project.isNdaSafe ? 'Project Overview' : 'App Screenshots & Demos'}
             </div>
 
             {project.isNdaSafe ? (
@@ -142,7 +129,7 @@ function ProjectModalDialog({ project, onClose }) {
             ) : (
               activeMedia && (
                 <div className="space-y-3">
-                  {/* Sharp tab bar */}
+                  {/* Tab bar */}
                   <div className="flex flex-wrap gap-2">
                     {mediaList.map((item, idx) => {
                       const isActive = idx === activeMediaIndex;
@@ -151,18 +138,9 @@ function ProjectModalDialog({ project, onClose }) {
                           key={item.src}
                           type="button"
                           onClick={() => setActiveMediaIndex(idx)}
-                          style={
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-none border px-3 py-1.5 text-xs font-semibold transition-colors ${
                             isActive
-                              ? {
-                                  backgroundColor: project.accent.primary,
-                                  borderColor: project.accent.primary,
-                                  color: project.accent.onPrimary,
-                                }
-                              : undefined
-                          }
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-none border px-3 py-1.5 font-display text-xs font-semibold transition-colors ${
-                            isActive
-                              ? ''
+                              ? 'border-accent bg-accent text-accent-ink'
                               : 'border-line bg-elevated text-muted hover:border-line-strong hover:text-ink'
                           }`}
                         >
@@ -184,7 +162,6 @@ function ProjectModalDialog({ project, onClose }) {
                         src={activeMedia.src}
                         type={activeMedia.type}
                         label={activeMedia.label}
-                        accent={project.accent.primary}
                         className="w-full max-w-[230px]"
                       />
                     ) : (
@@ -192,13 +169,12 @@ function ProjectModalDialog({ project, onClose }) {
                         src={activeMedia.src}
                         type={activeMedia.type}
                         label={activeMedia.label}
-                        urlLabel={`${project.id}.showcase.local`}
-                        accent={project.accent.primary}
+                        urlLabel={`${project.id}.app`}
                         className="w-full max-w-3xl"
                         aspectClass="aspect-[16/9]"
                       />
                     )}
-                    <p className="mt-3 max-w-xl text-center text-xs text-muted sm:text-sm">
+                    <p className="mt-3 max-w-xl text-center text-sm text-muted">
                       {activeMedia.caption}
                     </p>
                   </div>
@@ -207,10 +183,10 @@ function ProjectModalDialog({ project, onClose }) {
             )}
           </div>
 
-          {/* Problem / Solution hairline grid */}
+          {/* Problem / Solution breakdown */}
           <div className="grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
             <div className="bg-elevated p-5">
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-amber-text">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
                 The Problem
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
@@ -218,8 +194,8 @@ function ProjectModalDialog({ project, onClose }) {
               </p>
             </div>
             <div className="bg-elevated p-5">
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-text">
-                The Architecture
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+                What I Built
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
                 {project.solution}
@@ -227,10 +203,10 @@ function ProjectModalDialog({ project, onClose }) {
             </div>
           </div>
 
-          {/* Engineering Highlights */}
+          {/* Highlights */}
           <div>
-            <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-subtle">
-              Engineering Deep-Dive
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-subtle">
+              Key Features
             </p>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {project.highlights.map((item) => (
@@ -239,15 +215,12 @@ function ProjectModalDialog({ project, onClose }) {
                   className="rounded-none border border-line bg-canvas p-4"
                 >
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0"
-                      style={{ color: project.accent.primary }}
-                    />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
                     <div>
-                      <h4 className="font-display text-sm font-bold tracking-[-0.015em] text-ink">
+                      <h4 className="font-display text-sm font-bold text-ink">
                         {item.title}
                       </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-[13px]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
                         {item.detail}
                       </p>
                     </div>
@@ -259,14 +232,14 @@ function ProjectModalDialog({ project, onClose }) {
 
           {/* Tech Stack */}
           <div className="border-t border-line pt-5">
-            <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-subtle">
-              Stack &amp; Systems Used
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-subtle">
+              Tools &amp; Tech Used
             </p>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-none border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-ink"
+                  className="rounded-none border border-line bg-elevated px-2.5 py-1 text-xs font-medium text-ink"
                 >
                   {tech}
                 </span>
