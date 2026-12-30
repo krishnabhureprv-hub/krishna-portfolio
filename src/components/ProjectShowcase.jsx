@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Lock, ShieldCheck } from 'lucide-react';
 import { EARLIER_BUILDS, FLAGSHIP_PROJECTS } from '../data/portfolioData';
-import { handleSpotlightMove, scrollToSection } from '../utils/ui';
+import { scrollToSection } from '../utils/ui';
 import { BrowserWindow, PhoneFrame } from './DeviceMockup';
 import ProjectModal from './ProjectModal';
 import SindiArchitectureGraphic from './SindiArchitectureGraphic';
@@ -10,23 +10,21 @@ import SindiArchitectureGraphic from './SindiArchitectureGraphic';
 function ProjectCardVisual({ project }) {
   if (project.id === 'ai-erp') {
     return (
-      <div className="relative mx-auto w-full pb-6 pt-2 [perspective:1200px]">
-        <div className="relative z-10 w-[88%] transition-transform duration-500 ease-out group-hover:[transform:translateY(-4px)_rotateY(-2deg)] sm:w-[86%]">
+      <div className="relative mx-auto w-full pb-6 pt-2">
+        <div className="w-[89%] sm:w-[86%]">
           <BrowserWindow
             src="/showcase/ai-erp-dashboard.png"
             label="ERP Operations Dashboard"
             urlLabel="ai-erp.app/dashboard"
             accent={project.accent.primary}
-            secondary={project.accent.secondary}
             aspectClass="aspect-[16/10]"
           />
         </div>
-        <div className="absolute right-0 bottom-0 z-20 w-[30%] max-w-[148px] transition-transform duration-500 ease-out group-hover:[transform:translateY(-8px)_rotateZ(1deg)] sm:right-2">
+        <div className="absolute right-0 bottom-0 z-20 w-[30%] max-w-[148px] sm:right-1">
           <PhoneFrame
             src="/showcase/ai-erp-mobile.png"
             label="ERP Mobile"
             accent={project.accent.primary}
-            secondary={project.accent.secondary}
           />
         </div>
       </div>
@@ -36,42 +34,34 @@ function ProjectCardVisual({ project }) {
   if (project.id === 'leadvora') {
     return (
       <div className="relative w-full pt-1">
-        <div className="transition-transform duration-500 ease-out group-hover:-translate-y-1">
-          <BrowserWindow
-            src="/showcase/leadvora-kanban.mp4"
-            fallbackSrc="/showcase/leadvora-analytics.png"
-            type="video"
-            label="Leadvora Kanban & Analytics"
-            urlLabel="leadvora.crm/pipeline"
-            accent={project.accent.primary}
-            secondary={project.accent.secondary}
-            aspectClass="aspect-[16/10]"
-          />
-        </div>
+        <BrowserWindow
+          src="/showcase/leadvora-kanban.mp4"
+          fallbackSrc="/showcase/leadvora-analytics.png"
+          type="video"
+          label="Leadvora Kanban & Analytics"
+          urlLabel="leadvora.crm/pipeline"
+          accent={project.accent.primary}
+          aspectClass="aspect-[16/10]"
+        />
       </div>
     );
   }
 
   if (project.id === 'billdot') {
     return (
-      <div className="relative mx-auto flex w-full max-w-md items-center justify-center gap-3 py-2 sm:gap-5">
-        <div className="w-[46%] max-w-[175px] origin-bottom [transform:rotate(-5deg)] transition-transform duration-500 ease-out group-hover:[transform:rotate(-2deg)_translateY(-6px)]">
-          <PhoneFrame
-            src="/showcase/billdot-billing.mp4"
-            type="video"
-            label="60fps Billing"
-            accent={project.accent.primary}
-            secondary={project.accent.secondary}
-          />
-        </div>
-        <div className="mt-6 w-[46%] max-w-[175px] origin-bottom [transform:rotate(5deg)] transition-transform duration-500 ease-out group-hover:[transform:rotate(2deg)_translateY(-6px)]">
-          <PhoneFrame
-            src="/showcase/billdot-printer.png"
-            label="ESC/POS Printer"
-            accent={project.accent.secondary}
-            secondary={project.accent.primary}
-          />
-        </div>
+      <div className="relative mx-auto grid w-full max-w-md grid-cols-2 items-end gap-4 pt-2">
+        <PhoneFrame
+          src="/showcase/billdot-billing.mp4"
+          type="video"
+          label="60fps Billing"
+          accent={project.accent.primary}
+        />
+        <PhoneFrame
+          src="/showcase/billdot-printer.png"
+          label="ESC/POS Printer"
+          accent={project.accent.primary}
+          className="mb-4"
+        />
       </div>
     );
   }
@@ -87,28 +77,37 @@ export default function ProjectShowcase() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section id="projects" className="relative scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section
+      id="projects"
+      className="relative scroll-mt-20 border-b border-line px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+    >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 max-w-2xl"
+          transition={{ duration: 0.45 }}
+          className="mb-12 flex flex-col justify-between gap-6 border-b border-line pb-8 lg:flex-row lg:items-end"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-            Flagship Work
-          </p>
-          <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
-            Systems Built for Production Scale
-          </h2>
-          <p className="mt-3 text-base text-muted sm:text-[17px]">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2 w-2 rounded-none bg-accent" aria-hidden="true" />
+              <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent-text">
+                Flagship Work
+              </p>
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.75rem]">
+              Systems Built for Production Scale
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
             End-to-end products engineered across web, mobile, native hardware, and on-device AI.
+            Each project carries its own architectural identity.
           </p>
         </motion.div>
 
-        {/* Asymmetric Bento Grid: Full → Half/Half → Full */}
+        {/* Asymmetric Editorial Bento Grid: Full → Half/Half → Full */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {FLAGSHIP_PROJECTS.map((project, idx) => {
             const isFull = project.span === 'full';
@@ -117,11 +116,11 @@ export default function ProjectShowcase() {
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.52, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                onMouseMove={handleSpotlightMove}
+                transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                style={{ '--card-accent': project.accent.primary }}
                 onClick={() => setSelectedProject(project)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -132,17 +131,18 @@ export default function ProjectShowcase() {
                 tabIndex={0}
                 role="button"
                 aria-label={`Open case study for ${project.title}`}
-                className={`spotlight-card glass-panel group cursor-pointer rounded-3xl p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent sm:p-7 ${
+                className={`arch-card group relative flex cursor-pointer flex-col overflow-hidden text-left outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isFull ? 'lg:col-span-12' : 'lg:col-span-6'
                 }`}
               >
-                {/* Ambient corner gradient */}
+                {/* Solid distinct accent bar across top edge */}
                 <div
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent.gradient} opacity-45 transition-opacity duration-300 group-hover:opacity-75`}
+                  className="h-[4px] w-full shrink-0"
+                  style={{ backgroundColor: project.accent.primary }}
                 />
 
                 <div
-                  className={`relative z-10 flex h-full flex-col gap-6 ${
+                  className={`flex h-full flex-col gap-7 p-6 sm:p-8 ${
                     isFull && !isSindi
                       ? 'lg:grid lg:grid-cols-12 lg:items-center lg:gap-10'
                       : ''
@@ -154,32 +154,40 @@ export default function ProjectShowcase() {
                       isFull && !isSindi ? 'lg:col-span-5' : ''
                     } ${!isFull ? 'flex-1' : ''}`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] font-medium sm:text-[11px] ${project.accent.pill}`}
+                        className="inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.06em]"
+                        style={{
+                          backgroundColor: project.accent.primary,
+                          color: project.accent.onPrimary,
+                        }}
                       >
-                        {project.isNdaSafe && <ShieldCheck className="h-3 w-3 shrink-0" />}
-                        {project.badge}
+                        {project.isNdaSafe && <ShieldCheck className="h-3.5 w-3.5 shrink-0" />}
+                        {project.category}
                       </span>
                       <span className="font-mono text-[11px] tabular-nums text-subtle">
-                        {project.year}
+                        {String(idx + 1).padStart(2, '0')} / {project.year}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink transition-colors group-hover:text-accent sm:text-[1.7rem]">
+                    <h3 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[1.75rem]">
                       {project.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[15px]">
+                    <p className="mt-2 font-mono text-[11px] text-subtle">
+                      {project.badge}
+                    </p>
+
+                    <p className="mt-3.5 text-sm leading-relaxed text-muted sm:text-[15px]">
                       {project.pitch}
                     </p>
 
-                    {/* Key metric pills */}
+                    {/* Key metric tags */}
                     <div className="mt-5 flex flex-wrap gap-2">
                       {project.metricPills.map((pill) => (
                         <span
                           key={pill}
-                          className="rounded-lg border border-line bg-surface/80 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-ink/90"
+                          className="rounded-none border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-ink"
                         >
                           {pill}
                         </span>
@@ -187,7 +195,9 @@ export default function ProjectShowcase() {
                     </div>
 
                     {/* Action cue */}
-                    <div className="mt-6 flex items-center gap-2 font-mono text-xs font-semibold text-accent">
+                    <div
+                      className={`mt-6 inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.08em] ${project.accent.textClass}`}
+                    >
                       <span>Inspect Architecture &amp; Case Study</span>
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
@@ -209,14 +219,15 @@ export default function ProjectShowcase() {
 
         {/* Compact "Earlier Builds" Row */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="mt-10"
+          transition={{ duration: 0.45 }}
+          className="mt-12"
         >
           <div className="mb-4 flex items-center gap-3">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-subtle">
+            <span className="h-2 w-2 rounded-none bg-line-strong" aria-hidden="true" />
+            <span className="font-display text-xs font-bold uppercase tracking-[0.18em] text-subtle">
               Earlier Builds
             </span>
             <span className="h-px flex-1 bg-line" />
@@ -226,17 +237,21 @@ export default function ProjectShowcase() {
             {EARLIER_BUILDS.map((build) => (
               <div
                 key={build.id}
-                onMouseMove={handleSpotlightMove}
-                className="spotlight-card glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center"
+                style={{ '--card-accent': 'var(--accent-primary)' }}
+                className="arch-card flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
               >
-                <div className="relative z-10 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="font-display text-base font-bold text-ink">{build.title}</h4>
-                    <span className="font-mono text-[10px] tabular-nums text-subtle">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h4 className="font-display text-base font-bold tracking-[-0.02em] text-ink">
+                      {build.title}
+                    </h4>
+                    <span className="border border-line bg-elevated px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-subtle">
                       {build.year}
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-[11px] text-accent">{build.subtitle}</p>
+                  <p className="mt-1 font-display text-xs font-semibold text-accent-text">
+                    {build.subtitle}
+                  </p>
                   <p className="mt-2 text-xs leading-relaxed text-muted sm:text-[13px]">
                     {build.description}
                   </p>
@@ -244,7 +259,7 @@ export default function ProjectShowcase() {
                     {build.tech.map((item) => (
                       <span
                         key={item}
-                        className="rounded-md border border-line bg-elevated/70 px-2 py-0.5 font-mono text-[10px] text-muted"
+                        className="rounded-none border border-line bg-elevated px-2 py-0.5 font-mono text-[10px] text-muted"
                       >
                         {item}
                       </span>
@@ -252,24 +267,24 @@ export default function ProjectShowcase() {
                   </div>
                 </div>
 
-                <div className="relative z-10 shrink-0">
+                <div className="shrink-0">
                   {build.liveUrl ? (
                     <a
                       href={build.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent/50 hover:bg-accent/10"
+                      className="inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-canvas px-3.5 py-2 font-display text-xs font-semibold text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
                     >
                       {build.liveLabel}
-                      <ExternalLink className="h-3.5 w-3.5 text-accent" />
+                      <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   ) : (
                     <button
                       type="button"
                       onClick={() => scrollToSection('contact')}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-elevated px-3.5 py-2 font-mono text-[11px] text-muted transition-colors hover:border-accent/40 hover:text-ink"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-none border border-line bg-elevated px-3.5 py-2 font-display text-xs font-medium text-muted transition-colors hover:border-accent hover:text-ink"
                     >
-                      <Lock className="h-3 w-3 text-emerald-400" />
+                      <Lock className="h-3 w-3 text-emerald-text" />
                       {build.liveLabel}
                     </button>
                   )}
@@ -280,7 +295,7 @@ export default function ProjectShowcase() {
         </motion.div>
       </div>
 
-      {/* Case Study Slide-over / Modal */}
+      {/* Case Study Modal */}
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
