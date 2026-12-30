@@ -24,11 +24,14 @@ const PIPELINE_STEPS = [
 
 export default function SindiArchitectureGraphic() {
   return (
-    <div className="rounded-none border border-line bg-canvas p-5 sm:p-6">
-      {/* Top Row: 3 clean stat boxes side-by-side */}
-      <div className="grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
+    <div className="w-full">
+      {/* Top Row: 3 clean elevated stat boxes side-by-side */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {STATS.map((stat) => (
-          <div key={stat.label} className="bg-surface p-5">
+          <div
+            key={stat.label}
+            className="rounded-none border border-well-line bg-surface p-5"
+          >
             <p className="font-display text-2xl font-extrabold tracking-[-0.025em] tabular-nums text-ink sm:text-[1.75rem]">
               {stat.value}
             </p>
@@ -38,10 +41,10 @@ export default function SindiArchitectureGraphic() {
       </div>
 
       {/* Bottom Row: Simple 4-step horizontal strip with arrow icons */}
-      <div className="mt-4 flex flex-col items-stretch gap-2 lg:flex-row lg:items-center lg:gap-2.5">
+      <div className="mt-4 flex flex-col items-stretch gap-2 border-t border-well-line pt-4 lg:flex-row lg:items-center lg:gap-2.5">
         {PIPELINE_STEPS.map((step, idx) => (
           <div key={step} className="flex flex-1 flex-col items-center gap-2 lg:flex-row lg:gap-2.5">
-            <div className="flex w-full flex-1 items-center justify-center rounded-none border border-line bg-surface px-4 py-3.5 text-center">
+            <div className="flex w-full flex-1 items-center justify-center rounded-none border border-well-line bg-surface px-4 py-3.5 text-center">
               <span className="font-display text-sm font-semibold text-ink">
                 {step}
               </span>
