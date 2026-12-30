@@ -40,7 +40,6 @@ export default function ContactSection() {
       href: `mailto:${PERSONAL_INFO.email}`,
       icon: Mail,
       external: false,
-      accent: 'var(--accent-primary)',
     },
     {
       label: 'Phone',
@@ -48,7 +47,6 @@ export default function ContactSection() {
       href: `tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`,
       icon: Phone,
       external: false,
-      accent: '#2563EB',
     },
     {
       label: 'GitHub',
@@ -56,7 +54,6 @@ export default function ContactSection() {
       href: PERSONAL_INFO.githubUrl,
       icon: GithubIcon,
       external: true,
-      accent: '#059669',
     },
     {
       label: 'LinkedIn',
@@ -64,7 +61,6 @@ export default function ContactSection() {
       href: PERSONAL_INFO.linkedinUrl,
       icon: LinkedinIcon,
       external: true,
-      accent: '#D97706',
     },
   ];
 
@@ -74,7 +70,7 @@ export default function ContactSection() {
       className="relative scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Main Smart Project Inquiry Block */}
+        {/* Main Contact Card */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -82,35 +78,34 @@ export default function ContactSection() {
           transition={{ duration: 0.48 }}
           className="arch-panel relative overflow-hidden"
         >
-          {/* Solid top International Orange accent bar */}
-          <div className="h-[4px] w-full bg-accent" />
+          <div className="h-[3px] w-full bg-accent" />
 
           <div className="mx-auto max-w-3xl px-6 py-10 text-center sm:px-10 sm:py-14">
             <div className="inline-flex items-center gap-2.5">
               <span className="h-2 w-2 rounded-none bg-accent" aria-hidden="true" />
-              <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent-text">
-                Start a Build
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-text">
+                Contact
               </p>
             </div>
 
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl lg:text-5xl">
-              Have a product or system in mind?
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
+              Have a project in mind? Let&apos;s talk.
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              Whether you&apos;re launching a multi-tenant SaaS, an offline-first mobile app, or a
-              hardware-connected product—let&apos;s architect it right.
+              Pick what you need below and send me a quick message on WhatsApp or email. I&apos;ll
+              reply directly.
             </p>
 
-            {/* Interactive Scope Selector */}
+            {/* Simple 4 Scope Buttons */}
             <div className="mt-8">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">
-                Select Scope to Pre-fill Your Inquiry
+              <p className="mb-3 text-xs font-medium text-subtle">
+                What are you looking to build?
               </p>
               <div
                 className="flex flex-wrap items-center justify-center gap-2"
                 role="radiogroup"
-                aria-label="Select project scope"
+                aria-label="Select project type"
               >
                 {PROJECT_SCOPES.map((scope) => {
                   const isActive = scope.id === selectedScope.id;
@@ -121,10 +116,10 @@ export default function ContactSection() {
                       role="radio"
                       aria-checked={isActive}
                       onClick={() => setSelectedScopeId(scope.id)}
-                      className={`cursor-pointer rounded-none border px-4 py-2 font-display text-xs font-semibold transition-colors ${
+                      className={`cursor-pointer rounded-none border px-4 py-2 text-sm font-medium transition-colors ${
                         isActive
                           ? 'border-accent bg-accent text-accent-ink'
-                          : 'border-line-strong bg-canvas text-muted hover:border-ink hover:text-ink'
+                          : 'border-line-strong bg-canvas text-ink hover:border-accent'
                       }`}
                     >
                       {scope.label}
@@ -134,20 +129,18 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Dynamic preview block */}
-            <div className="mx-auto mt-5 max-w-xl rounded-none border border-line bg-canvas px-4 py-3 text-left font-mono text-[11px] leading-relaxed text-muted">
-              <span className="font-semibold text-emerald-text">prefill</span>
-              <span className="text-subtle">: </span>
+            {/* Dynamic preview */}
+            <div className="mx-auto mt-5 max-w-xl rounded-none border border-line bg-canvas px-4 py-3 text-left text-sm leading-relaxed text-muted">
               &ldquo;{selectedScope.message}&rdquo;
             </div>
 
-            {/* Primary Inquiry CTAs — solid color-block inversions */}
+            {/* Primary CTAs */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-none border border-emerald bg-emerald px-6 py-3.5 font-display text-sm font-bold text-[#09090B] transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
+                className="group inline-flex items-center gap-2 rounded-none border border-accent bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
               >
                 <MessageSquare className="h-4 w-4" />
                 Message on WhatsApp
@@ -156,17 +149,17 @@ export default function ContactSection() {
 
               <a
                 href={mailtoHref}
-                className="group inline-flex items-center gap-2 rounded-none border border-line-strong bg-surface px-6 py-3.5 font-display text-sm font-bold text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+                className="group inline-flex items-center gap-2 rounded-none border border-line-strong bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:bg-elevated"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 text-accent-text" />
                 Send an Email
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
               </a>
             </div>
           </div>
         </motion.div>
 
-        {/* Horizontal Direct Contact Hairline Row */}
+        {/* Direct Contact Row */}
         <div className="mt-5 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {directCards.map((card) => {
             const Icon = card.icon;
@@ -179,24 +172,19 @@ export default function ContactSection() {
                 className="group relative flex items-center justify-between gap-3 bg-surface p-4 transition-colors hover:bg-elevated"
               >
                 <span
-                  className="absolute inset-x-0 top-0 h-[2px] bg-transparent transition-colors group-hover:bg-[var(--link-accent)]"
-                  style={{ '--link-accent': card.accent }}
+                  className="absolute inset-x-0 top-0 h-[2px] bg-transparent transition-colors group-hover:bg-accent"
                   aria-hidden="true"
                 />
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-line bg-elevated text-ink transition-colors group-hover:border-line-strong">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-line bg-elevated text-accent-text">
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
-                      {card.label}
-                    </p>
-                    <p className="truncate font-display text-sm font-semibold text-ink">
-                      {card.value}
-                    </p>
+                    <p className="text-xs text-subtle">{card.label}</p>
+                    <p className="truncate text-sm font-semibold text-ink">{card.value}</p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text" />
               </a>
             );
           })}
