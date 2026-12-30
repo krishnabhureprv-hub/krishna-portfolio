@@ -18,17 +18,17 @@ export default function AboutSection() {
         >
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-none bg-accent" aria-hidden="true" />
-            <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent-text">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-text">
               About
             </p>
           </div>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.75rem]">
-            Product Taste Meets Systems Depth
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.6rem]">
+            How I Work
           </h2>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left: Bio + metadata blocks + Resume CTA */}
+          {/* Left: Plain human bio + Resume CTA */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -38,29 +38,26 @@ export default function AboutSection() {
           >
             <div className="space-y-4 text-sm leading-relaxed text-muted sm:text-base">
               <p>
-                I build resilient, zero-bloat software that holds up under real-world pressure—
-                bridging crisp, token-driven interfaces with the systems engineering underneath.
-                From multi-tenant ERPs, CRMs, and offline-first POS counters to Camera2 forks,
-                C/C++ Dart FFI engines, and USB-Serial hardware control, I own products from first
-                data model through production release.
+                I build clean, dependable web and mobile apps designed for people who use them all
+                day. Whether it is a business billing tool, a sales tracking dashboard, an offline
+                shop app, or a phone app connected to printers and USB hardware, I handle the work
+                from the first screen to launch.
               </p>
               <p>
-                My edge starts where most app engineers stop: camera pipelines, native memory
-                optimization, deterministic integer-paise financial logic, zero-trust Firestore
-                security rules, and on-device AI inference running reliably on commodity hardware.
-                Every architectural call is judged by one standard—will it stay fast, readable,
-                and maintainable a year after launch?
+                I care about both how an app looks and how it runs underneath—fast startup times,
+                accurate math on bills and taxes, smooth scrolling on budget phones, offline saving
+                when internet drops, and code that stays easy to update later.
               </p>
             </div>
 
             <div className="space-y-5 border-t border-line pt-6">
               <div className="flex flex-wrap gap-2.5">
-                <span className="inline-flex items-center gap-2 rounded-none border border-line-strong bg-elevated px-3.5 py-2 font-display text-xs font-semibold text-ink">
+                <span className="inline-flex items-center gap-2 rounded-none border border-line-strong bg-elevated px-3.5 py-2 text-xs font-semibold text-ink">
                   <MapPin className="h-3.5 w-3.5 text-accent-text" />
                   {PERSONAL_INFO.location}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-none border border-line-strong bg-elevated px-3.5 py-2 font-display text-xs font-semibold text-ink">
-                  <Globe className="h-3.5 w-3.5 text-emerald-text" />
+                <span className="inline-flex items-center gap-2 rounded-none border border-line-strong bg-elevated px-3.5 py-2 text-xs font-semibold text-ink">
+                  <Globe className="h-3.5 w-3.5 text-accent-text" />
                   {PERSONAL_INFO.languages.join(' • ')}
                 </span>
               </div>
@@ -69,7 +66,7 @@ export default function AboutSection() {
                 <a
                   href={PERSONAL_INFO.resumeUrl}
                   download
-                  className="inline-flex items-center gap-2 rounded-none border border-accent bg-accent px-5 py-3 font-display text-sm font-bold text-accent-ink transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
+                  className="inline-flex items-center gap-2 rounded-none border border-accent bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
                 >
                   <Download className="h-4 w-4" />
                   Download Resume
@@ -78,7 +75,7 @@ export default function AboutSection() {
             </div>
           </motion.div>
 
-          {/* Right: Sharp Education cards */}
+          {/* Right: Education cards */}
           <div className="flex flex-col gap-5 lg:col-span-5">
             {EDUCATION.map((edu, idx) => (
               <motion.div
@@ -87,33 +84,26 @@ export default function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.42, delay: 0.06 * idx }}
-                style={{ '--card-accent': idx === 0 ? '#2563EB' : '#059669' }}
                 className="arch-card flex-1 p-6"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-none"
-                    style={{
-                      backgroundColor: idx === 0 ? '#2563EB' : '#059669',
-                      color: idx === 0 ? '#FFFFFF' : '#09090B',
-                    }}
-                  >
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-none bg-accent text-accent-ink">
                     <GraduationCap className="h-5 w-5" />
                   </span>
-                  <span className="rounded-none border border-line bg-elevated px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums text-ink">
+                  <span className="rounded-none border border-line bg-elevated px-2.5 py-1 text-xs font-medium tabular-nums text-ink">
                     {edu.period}
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-lg font-extrabold tracking-[-0.02em] text-ink">
+                <h3 className="mt-4 font-display text-lg font-extrabold text-ink">
                   {edu.degree}
                 </h3>
-                <p className="mt-1 font-display text-sm font-semibold text-accent-text">
+                <p className="mt-1 text-sm font-semibold text-accent-text">
                   {edu.institution}
                 </p>
-                <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-[13px]">
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">
                   {edu.detail}
                 </p>
-                <span className="mt-4 inline-block rounded-none border border-line-strong bg-canvas px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-subtle">
+                <span className="mt-4 inline-block rounded-none border border-line-strong bg-canvas px-2 py-0.5 text-[11px] font-medium text-subtle">
                   {edu.status}
                 </span>
               </motion.div>
