@@ -34,3 +34,26 @@ export function scrollToSection(sectionId) {
     element.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
+
+export function formatINRFromPaise(paise, { showDecimals = true } = {}) {
+  const safePaise = Math.round(Number(paise) || 0);
+  const rupees = safePaise / 100;
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    minimumFractionDigits: showDecimals ? 2 : 0,
+    maximumFractionDigits: showDecimals ? 2 : 0,
+  }).format(rupees);
+}
+
+export function formatCompactINRFromPaise(paise) {
+  const rupees = Math.round((Number(paise) || 0) / 100);
+  if (rupees >= 100000) {
+    const lakhs = rupees / 100000;
+    return `₹${lakhs >= 10 ? lakhs.toFixed(1) : lakhs.toFixed(2)}L`;
+  }
+  if (rupees >= 1000) {
+    return `₹${(rupees / 1000).toFixed(1)}k`;
+  }
+  return `₹${rupees}`;
+}
