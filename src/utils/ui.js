@@ -1,14 +1,3 @@
-/**
- * Updates CSS custom properties directly on the DOM node so spotlight hover
- * gradients track the pointer with zero React state updates or re-renders.
- */
-export function handleSpotlightMove(event) {
-  const el = event.currentTarget;
-  const rect = el.getBoundingClientRect();
-  el.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
-  el.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
-}
-
 export function formatPeriod(startDate, endDate) {
   const options = { month: 'short', year: 'numeric' };
   const start = new Date(`${startDate}T00:00:00`).toLocaleDateString('en-US', options);
