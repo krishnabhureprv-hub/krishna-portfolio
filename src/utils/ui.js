@@ -11,6 +11,11 @@ export function calculateDuration(startDate, endDate) {
   const start = new Date(`${startDate}T00:00:00`);
   const end = endDate ? new Date(`${endDate}T00:00:00`) : new Date();
 
+  // Treat explicit end dates as inclusive (e.g., Jan 1 – Jun 30 = 6 full months)
+  if (endDate) {
+    end.setDate(end.getDate() + 1);
+  }
+
   let totalMonths =
     (end.getFullYear() - start.getFullYear()) * 12 +
     (end.getMonth() - start.getMonth());
