@@ -9,7 +9,7 @@
       content="Portfolio of Krishna Bhure — End-to-End Product & Systems Engineer architecting production Web, Mobile, ERP/CRM, POS, and hardware-connected on-device AI platforms."
     />
     <meta name="author" content="Krishna Bhure" />
-    <meta name="theme-color" content="#060913" />
+    <meta name="theme-color" content="#0E0E10" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -27,22 +27,22 @@
       content="Architecting and shipping multi-tenant ERPs, B2B CRMs, offline-first POS apps, and hardware-integrated diagnostic platforms."
     />
 
-    <!-- Custom inline SVG monogram favicon (KB) -->
+    <!-- Custom inline SVG monogram favicon (KB) — sharp 0px Swiss mark -->
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' letter-spacing='-1' fill='%23F8FAFC'%3EKB%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E0E10'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23FF4D00' stroke-width='3'/%3E%3Crect x='2' y='2' width='60' height='8' fill='%23FF4D00'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' letter-spacing='-1' fill='%23F4F4F5'%3EKB%3C/text%3E%3C/svg%3E"
     />
 
-    <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <!-- Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Prevent theme flash: default to Dark-First Precision Engineering -->
+    <!-- Prevent theme flash: default to Dark Editorial Charcoal -->
     <script>
       (function () {
         try {
@@ -50,7 +50,7 @@
           var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#060913' : '#F8FAFC');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0E0E10' : '#F4F3EF');
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
