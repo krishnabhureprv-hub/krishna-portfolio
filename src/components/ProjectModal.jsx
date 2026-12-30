@@ -61,7 +61,7 @@ function ProjectModalDialog({ project, onClose }) {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}
         onClick={onClose}
-        className="absolute inset-0 bg-black/75"
+        className="absolute inset-0 bg-scrim"
       />
 
       {/* Sharp 0px Modal container */}
@@ -70,7 +70,7 @@ function ProjectModalDialog({ project, onClose }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 14 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-none border border-line-strong bg-surface"
+        className="arch-panel relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden"
       >
         {/* Solid Royal Blue top accent bar */}
         <div className="h-[3px] w-full shrink-0 bg-accent" />
@@ -106,9 +106,9 @@ function ProjectModalDialog({ project, onClose }) {
         {/* Scrollable body */}
         <div className="flex-1 space-y-7 overflow-y-auto px-5 py-6 sm:px-7">
           {/* Summary stats strip */}
-          <div className="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {project.summaryStats.map((stat) => (
-              <div key={stat.label} className="bg-elevated p-4">
+              <div key={stat.label} className="arch-well p-4">
                 <p className="font-display text-lg font-bold tabular-nums text-ink">
                   {stat.value}
                 </p>
@@ -125,7 +125,9 @@ function ProjectModalDialog({ project, onClose }) {
             </div>
 
             {project.isNdaSafe ? (
-              <SindiArchitectureGraphic />
+              <div className="arch-well p-5 sm:p-6">
+                <SindiArchitectureGraphic />
+              </div>
             ) : (
               activeMedia && (
                 <div className="space-y-3">
@@ -141,7 +143,7 @@ function ProjectModalDialog({ project, onClose }) {
                           className={`inline-flex cursor-pointer items-center gap-1.5 rounded-none border px-3 py-1.5 text-xs font-semibold transition-colors ${
                             isActive
                               ? 'border-accent bg-accent text-accent-ink'
-                              : 'border-line bg-elevated text-muted hover:border-line-strong hover:text-ink'
+                              : 'border-tag-line bg-tag text-ink hover:border-accent'
                           }`}
                         >
                           {item.type === 'video' ? (
@@ -156,7 +158,7 @@ function ProjectModalDialog({ project, onClose }) {
                   </div>
 
                   {/* Stage */}
-                  <div className="flex flex-col items-center justify-center rounded-none border border-line bg-canvas p-4 sm:p-6">
+                  <div className="arch-well flex flex-col items-center justify-center p-4 sm:p-6">
                     {isMobileShot || isErpMobile ? (
                       <PhoneFrame
                         src={activeMedia.src}
@@ -184,8 +186,8 @@ function ProjectModalDialog({ project, onClose }) {
           </div>
 
           {/* Problem / Solution breakdown */}
-          <div className="grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
-            <div className="bg-elevated p-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="arch-well p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
                 The Problem
               </p>
@@ -193,7 +195,7 @@ function ProjectModalDialog({ project, onClose }) {
                 {project.problem}
               </p>
             </div>
-            <div className="bg-elevated p-5">
+            <div className="arch-well p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
                 What I Built
               </p>
@@ -212,7 +214,7 @@ function ProjectModalDialog({ project, onClose }) {
               {project.highlights.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-none border border-line bg-canvas p-4"
+                  className="arch-well p-4"
                 >
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
@@ -239,7 +241,7 @@ function ProjectModalDialog({ project, onClose }) {
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-none border border-line bg-elevated px-2.5 py-1 text-xs font-medium text-ink"
+                  className="arch-tag px-2.5 py-1 text-xs font-medium"
                 >
                   {tech}
                 </span>
