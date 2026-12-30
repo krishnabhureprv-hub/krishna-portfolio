@@ -67,7 +67,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative scroll-mt-20 border-b border-line bg-band px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         {/* Main Contact Card */}
@@ -119,7 +119,7 @@ export default function ContactSection() {
                       className={`cursor-pointer rounded-none border px-4 py-2 text-sm font-medium transition-colors ${
                         isActive
                           ? 'border-accent bg-accent text-accent-ink'
-                          : 'border-line-strong bg-canvas text-ink hover:border-accent'
+                          : 'border-tag-line bg-tag text-ink hover:border-accent'
                       }`}
                     >
                       {scope.label}
@@ -130,7 +130,7 @@ export default function ContactSection() {
             </div>
 
             {/* Dynamic preview */}
-            <div className="mx-auto mt-5 max-w-xl rounded-none border border-line bg-canvas px-4 py-3 text-left text-sm leading-relaxed text-muted">
+            <div className="arch-well mx-auto mt-5 max-w-xl px-4 py-3 text-left text-sm leading-relaxed text-muted">
               &ldquo;{selectedScope.message}&rdquo;
             </div>
 
@@ -159,8 +159,8 @@ export default function ContactSection() {
           </div>
         </motion.div>
 
-        {/* Direct Contact Row */}
-        <div className="mt-5 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {/* Direct Contact Row: Distinct elevated cards */}
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {directCards.map((card) => {
             const Icon = card.icon;
             return (
@@ -169,14 +169,14 @@ export default function ContactSection() {
                 href={card.href}
                 target={card.external ? '_blank' : undefined}
                 rel={card.external ? 'noopener noreferrer' : undefined}
-                className="group relative flex items-center justify-between gap-3 bg-surface p-4 transition-colors hover:bg-elevated"
+                className="arch-card group relative flex items-center justify-between gap-3 p-4 sm:p-5"
               >
                 <span
                   className="absolute inset-x-0 top-0 h-[2px] bg-transparent transition-colors group-hover:bg-accent"
                   aria-hidden="true"
                 />
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-line bg-elevated text-accent-text">
+                  <span className="arch-tag flex h-10 w-10 shrink-0 items-center justify-center text-accent-text">
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
