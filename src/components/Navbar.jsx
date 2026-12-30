@@ -72,16 +72,14 @@ export default function Navbar({ theme, onToggleTheme }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled
-          ? 'border-line bg-surface'
-          : 'border-line/70 bg-canvas'
+        scrolled ? 'border-line bg-surface' : 'border-line bg-canvas'
       }`}
     >
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        {/* Left: Crisp square brand mark + wordmark */}
+        {/* Left: Brand mark */}
         <a
           href="#home"
           onClick={(e) => {
@@ -95,12 +93,12 @@ export default function Navbar({ theme, onToggleTheme }) {
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-none bg-accent font-display text-[11px] font-extrabold tracking-tight text-accent-ink">
             KB
           </span>
-          <span className="font-mono text-sm font-semibold tracking-tight text-ink transition-colors group-hover:text-accent-text">
-            {PERSONAL_INFO.shortName}
+          <span className="font-display text-sm font-bold tracking-tight text-ink transition-colors group-hover:text-accent-text">
+            {PERSONAL_INFO.name}
           </span>
         </a>
 
-        {/* Center: Sharp 0px navigation tabs with Framer Motion layout underline */}
+        {/* Center: Navigation links with crisp bottom active bar */}
         <ul className="hidden items-center md:flex">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
@@ -109,7 +107,7 @@ export default function Navbar({ theme, onToggleTheme }) {
                 <a
                   href={`#${link.id}`}
                   onClick={(e) => handleNavClick(e, link.id)}
-                  className={`relative block px-4 py-2 font-display text-[13px] font-medium transition-colors ${
+                  className={`relative block px-4 py-2 text-sm font-medium transition-colors ${
                     isActive ? 'text-ink' : 'text-muted hover:text-ink'
                   }`}
                 >
@@ -133,12 +131,12 @@ export default function Navbar({ theme, onToggleTheme }) {
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-none border border-line bg-canvas text-muted transition-colors hover:border-accent hover:text-ink"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-none border border-line bg-canvas text-ink transition-colors hover:border-accent hover:text-accent-text"
           >
             {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-text" />
+              <Sun className="h-4 w-4" />
             ) : (
-              <Moon className="h-4 w-4 text-ink" />
+              <Moon className="h-4 w-4" />
             )}
           </button>
 
@@ -146,7 +144,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             href={PERSONAL_INFO.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center gap-1.5 rounded-none border border-line-strong bg-surface px-3.5 font-display text-xs font-semibold text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-none border border-line-strong bg-surface px-3.5 text-xs font-semibold text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink sm:inline-flex"
           >
             <FileText className="h-3.5 w-3.5" />
             Resume
@@ -182,7 +180,7 @@ export default function Navbar({ theme, onToggleTheme }) {
                     <a
                       href={`#${link.id}`}
                       onClick={(e) => handleNavClick(e, link.id)}
-                      className={`flex items-center justify-between px-4 py-3 font-display text-sm font-medium transition-colors ${
+                      className={`flex items-center justify-between px-4 py-3 text-sm font-medium transition-colors ${
                         isActive
                           ? 'bg-elevated text-ink'
                           : 'text-muted hover:bg-elevated hover:text-ink'
@@ -199,7 +197,7 @@ export default function Navbar({ theme, onToggleTheme }) {
               href={PERSONAL_INFO.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-none bg-accent px-4 py-3 font-display text-xs font-bold uppercase tracking-wider text-accent-ink transition-colors hover:bg-accent-hover"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-none bg-accent px-4 py-3 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
             >
               <FileText className="h-3.5 w-3.5" />
               Download Resume
