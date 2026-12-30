@@ -20,7 +20,7 @@ export default function Footer() {
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-none bg-accent font-display text-[11px] font-extrabold text-accent-ink">
             KB
           </span>
-          <span className="font-mono text-sm font-semibold text-ink">
+          <span className="font-display text-sm font-bold text-ink">
             {PERSONAL_INFO.name}
           </span>
         </a>
@@ -35,7 +35,7 @@ export default function Footer() {
                 e.preventDefault();
                 scrollToSection(link.id);
               }}
-              className="font-display text-xs font-medium text-muted transition-colors hover:text-accent-text"
+              className="text-sm font-medium text-muted transition-colors hover:text-accent-text"
             >
               {link.label}
             </a>
@@ -44,7 +44,7 @@ export default function Footer() {
 
         {/* Copyright + Scroll to top */}
         <div className="flex items-center gap-4">
-          <p className="font-mono text-xs tabular-nums text-subtle">
+          <p className="text-xs tabular-nums text-subtle">
             © {year} {PERSONAL_INFO.shortName}
           </p>
           <button
